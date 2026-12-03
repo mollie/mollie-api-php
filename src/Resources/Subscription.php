@@ -87,7 +87,7 @@ class Subscription extends BaseResource
             'webhookUrl' => $this->webhookUrl,
             'description' => $this->description,
             'mandateId' => $this->mandateId,
-            'metadata' => $this->metadata,
+            'metadata' => $this->metadata instanceof \stdClass ? (array) $this->metadata : $this->metadata,
             'interval' => $this->interval,
         ];
 
