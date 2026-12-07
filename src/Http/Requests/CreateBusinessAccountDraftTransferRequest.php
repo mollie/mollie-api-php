@@ -34,26 +34,22 @@ class CreateBusinessAccountDraftTransferRequest extends ResourceHydratableReques
 
     private Money $amount;
 
-    private ?string $description;
+    private string $description;
 
     private ?string $scheduledExecutionDate;
-
-    private ?array $debtor;
 
     public function __construct(
         string $debtorIban,
         array $creditor,
         Money $amount,
-        ?string $description = null,
-        ?string $scheduledExecutionDate = null,
-        ?array $debtor = null
+        string $description,
+        ?string $scheduledExecutionDate = null
     ) {
         $this->debtorIban = $debtorIban;
         $this->creditor = $creditor;
         $this->amount = $amount;
         $this->description = $description;
         $this->scheduledExecutionDate = $scheduledExecutionDate;
-        $this->debtor = $debtor;
     }
 
     protected function defaultPayload(): array
@@ -64,7 +60,6 @@ class CreateBusinessAccountDraftTransferRequest extends ResourceHydratableReques
             'amount' => $this->amount,
             'description' => $this->description,
             'scheduledExecutionDate' => $this->scheduledExecutionDate,
-            'debtor' => $this->debtor,
         ];
     }
 
