@@ -56,4 +56,20 @@ class BillingConfigurationEndpointCollectionTest extends TestCase
             return true;
         });
     }
+
+    #[Test]
+    public function update_sends_an_explicit_null_and_omits_keys_that_were_not_passed(): void
+    {
+        $client = new MockMollieClient([
+            UpdateBillingConfigurationRequest::class => MockResponse::noContent(),
+        ]);
+
+        $client->billingConfigurations->update('org_1', ['taxSchemeId' => null]);
+
+        $client->assertSent(function (PendingRequest $pendingRequest) {
+            $this->assertSame('{"taxSchemeId":null}', (string) $pendingRequest->createPsrRequest()->getBody());
+
+            return true;
+        });
+    }
 }

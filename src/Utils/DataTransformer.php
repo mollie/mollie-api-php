@@ -9,6 +9,7 @@ use DateTimeInterface;
 use Mollie\Api\Contracts\Arrayable;
 use Mollie\Api\Contracts\HasPayload;
 use Mollie\Api\Contracts\PayloadRepository;
+use Mollie\Api\Contracts\PreservesNullPayloadValues;
 use Mollie\Api\Contracts\Resolvable;
 use Mollie\Api\Contracts\Stringable;
 use Mollie\Api\Http\Data\DataCollection;
@@ -41,7 +42,11 @@ class DataTransformer
         $payload = $pendingRequest->payload();
 
         if ($payload->isNotEmpty()) {
-            $transformedPayload = $this->resolve($payload->all());
+            $transformedPayload = $this->resolve(
+                $payload->all(),
+                null,
+                $pendingRequest->getRequest() instanceof PreservesNullPayloadValues
+            );
 
             $payload->set($transformedPayload);
         }
@@ -56,7 +61,7 @@ class DataTransformer
         });
     }
 
-    private function resolve(array $values, $mapResolver = null): array
+    private function resolve(array $values, $mapResolver = null, bool $keepNulls = false): array
     {
         return DataCollection::wrap($values)
             ->map(function ($value) use ($mapResolver) {
@@ -91,7 +96,7 @@ class DataTransformer
 
                 return $value;
             })
-            ->filter(fn ($value) => $this->filterEmptyValues($value))
+            ->filter(fn ($value) => ($keepNulls && $value === null) || $this->filterEmptyValues($value))
             ->toArray();
     }
 

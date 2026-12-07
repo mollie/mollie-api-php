@@ -19,8 +19,7 @@ class UpdateBillingConfigurationRequestFactory extends RequestFactory
     {
         return new UpdateBillingConfigurationRequest(
             $this->organizationId,
-            $this->payload('taxSchemeId'),
-            $this->payload('invoiceTemplateId')
+            $this->payload()
         );
     }
 }

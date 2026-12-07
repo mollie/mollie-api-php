@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Mollie\Api\Http\Requests;
 
-use Mollie\Api\Contracts\HasPayload;
+use Mollie\Api\Contracts\PreservesNullPayloadValues;
 use Mollie\Api\Http\Request;
 use Mollie\Api\Traits\HasJsonPayload;
 use Mollie\Api\Types\Method;
@@ -12,9 +12,11 @@ use Mollie\Api\Types\Method;
 /**
  * Update a client's billing configuration.
  *
+ * Only the keys you pass are sent. Pass null to detach a tax scheme or invoice template.
+ *
  * @see https://docs.mollie.com/reference/update-billing-configuration
  */
-class UpdateBillingConfigurationRequest extends Request implements HasPayload
+class UpdateBillingConfigurationRequest extends Request implements PreservesNullPayloadValues
 {
     use HasJsonPayload;
 
@@ -23,19 +25,18 @@ class UpdateBillingConfigurationRequest extends Request implements HasPayload
      */
     protected static string $method = Method::PATCH;
 
+    /**
+     * @param  array{taxSchemeId?: string|null, invoiceTemplateId?: string|null}  $billingConfiguration
+     */
     public function __construct(
         private string $organizationId,
-        private ?string $taxSchemeId = null,
-        private ?string $invoiceTemplateId = null,
+        private array $billingConfiguration = [],
     ) {
     }
 
     protected function defaultPayload(): array
     {
-        return [
-            'taxSchemeId' => $this->taxSchemeId,
-            'invoiceTemplateId' => $this->invoiceTemplateId,
-        ];
+        return array_intersect_key($this->billingConfiguration, array_flip(['taxSchemeId', 'invoiceTemplateId']));
     }
 
     /**
