@@ -52,6 +52,35 @@ class BusinessAccountDraftTransferEndpointCollectionTest extends TestCase
     }
 
     /** @test */
+    public function create_does_not_send_a_debtor()
+    {
+        $client = new MockMollieClient([
+            CreateBusinessAccountDraftTransferRequest::class => MockResponse::created('business-account-draft-transfer'),
+        ]);
+
+        // The spec's create body has no debtor; the debtor is the business account behind debtorIban.
+        $client->businessAccountDraftTransfers->create(['debtorIban' => 'NL55MLLE0123456789', 'creditor' => ['fullName' => 'Jan Jansen', 'account' => ['iban' => 'NL02ABNA0123456789']], 'amount' => ['currency' => 'EUR', 'value' => '100.00'], 'description' => 'Invoice 12345', 'debtor' => ['fullName' => 'Acme B.V.']]);
+
+        $client->assertSent(function (PendingRequest $pendingRequest) {
+            $this->assertArrayNotHasKey('debtor', json_decode((string) $pendingRequest->payload(), true));
+
+            return true;
+        });
+    }
+
+    /** @test */
+    public function create_requires_a_description()
+    {
+        $client = new MockMollieClient([
+            CreateBusinessAccountDraftTransferRequest::class => MockResponse::created('business-account-draft-transfer'),
+        ]);
+
+        $this->expectException(\TypeError::class);
+
+        $client->businessAccountDraftTransfers->create(['debtorIban' => 'NL55MLLE0123456789', 'creditor' => ['fullName' => 'Jan Jansen', 'account' => ['iban' => 'NL02ABNA0123456789']], 'amount' => ['currency' => 'EUR', 'value' => '100.00']]);
+    }
+
+    /** @test */
     public function get()
     {
         $client = new MockMollieClient([
