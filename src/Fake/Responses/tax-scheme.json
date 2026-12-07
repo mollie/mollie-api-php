@@ -1,0 +1,20 @@
+{
+  "resource": "tax-scheme",
+  "id": "{{ RESOURCE_ID }}",
+  "transactionFees": {
+    "description": "Exempt due to reverse charge.",
+    "vat": {
+      "rate": "21"
+    }
+  },
+  "_links": {
+    "self": {
+      "href": "https://api.mollie.com/v2/connect/tax-schemes/taxs_y27tcqhafthxeHYn5g9BJ",
+      "type": "application/hal+json"
+    },
+    "documentation": {
+      "href": "https://docs.mollie.com/reference/get-tax-scheme",
+      "type": "text/html"
+    }
+  }
+}
