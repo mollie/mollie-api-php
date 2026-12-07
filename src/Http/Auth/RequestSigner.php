@@ -27,9 +27,9 @@ class RequestSigner
     public const IDEMPOTENCY_KEY_HEADER = 'Idempotency-Key';
 
     /**
-     * DER prefix of a PKCS#8 encoded Ed25519 private key; the 32-byte seed follows it.
+     * DER encoding of the Ed25519 algorithm identifier (OID 1.3.101.112).
      */
-    private const PKCS8_ED25519_PREFIX = '302e020100300506032b657004220420';
+    private const ED25519_ALGORITHM = '300506032b6570';
 
     private string $secretKey;
 
@@ -39,8 +39,8 @@ class RequestSigner
     private $clock;
 
     /**
-     * @param  string  $privateKey  An Ed25519 private key in PEM (PKCS#8) format, as written by
-     *                              `openssl genpkey -algorithm Ed25519`.
+     * @param  string  $privateKey  An Ed25519 private key in PEM format: PKCS#8 v1, as written by
+     *                              `openssl genpkey -algorithm Ed25519`, or PKCS#8 v2 (RFC 5958).
      * @param  (callable(): DateTimeImmutable)|null  $clock
      */
     public function __construct(string $privateKey, ?callable $clock = null)
@@ -154,15 +154,58 @@ class RequestSigner
         ]);
     }
 
+    /**
+     * Read the 32-byte seed from a PKCS#8 v1 or v2 (RFC 5958 OneAsymmetricKey) Ed25519 key:
+     * SEQUENCE { INTEGER version, SEQUENCE { OID 1.3.101.112 }, OCTET STRING { OCTET STRING seed }, ... }.
+     */
     private static function seedFromPem(string $pem): string
     {
         $base64 = preg_replace('/-----(BEGIN|END) PRIVATE KEY-----|\s+/', '', $pem);
         $der = base64_decode((string) $base64, true);
 
-        if ($der === false || strlen($der) !== 48 || bin2hex(substr($der, 0, 16)) !== self::PKCS8_ED25519_PREFIX) {
-            throw new LogicException('The request signing key must be an Ed25519 private key in PEM (PKCS#8) format.');
+        $key = is_string($der) ? self::readDer($der, 0, 0x30) : null;
+        $version = $key !== null ? self::readDer($der, $key['start'], 0x02) : null;
+        $algorithm = $version !== null ? self::readDer($der, $version['end'], 0x30) : null;
+        $privateKey = $algorithm !== null ? self::readDer($der, $algorithm['end'], 0x04) : null;
+        $seed = $privateKey !== null ? self::readDer($der, $privateKey['start'], 0x04) : null;
+
+        if (
+            $seed === null
+            || ! in_array(substr($der, $version['start'], $version['end'] - $version['start']), ["\x00", "\x01"], true)
+            || bin2hex(substr($der, $algorithm['start'] - 2, $algorithm['end'] - $algorithm['start'] + 2)) !== self::ED25519_ALGORITHM
+            || $seed['end'] - $seed['start'] !== 32
+        ) {
+            throw new LogicException('The request signing key must be an Ed25519 private key in PEM format (PKCS#8 v1 as written by `openssl genpkey -algorithm Ed25519`, or PKCS#8 v2).');
         }
 
-        return substr($der, 16);
+        return substr($der, $seed['start'], 32);
+    }
+
+    /**
+     * Read the DER element with the given tag at $offset.
+     *
+     * @return array{start: int, end: int}|null The byte range of its contents.
+     */
+    private static function readDer(string $der, int $offset, int $tag): ?array
+    {
+        if (strlen($der) < $offset + 2 || ord($der[$offset]) !== $tag) {
+            return null;
+        }
+
+        $length = ord($der[$offset + 1]);
+        $start = $offset + 2;
+
+        if ($length > 0x80) {
+            $bytes = $length & 0x7F;
+            if ($bytes > 2 || strlen($der) < $start + $bytes) {
+                return null;
+            }
+            $length = (int) hexdec(bin2hex(substr($der, $start, $bytes)));
+            $start += $bytes;
+        } elseif ($length === 0x80) {
+            return null;
+        }
+
+        return $start + $length <= strlen($der) ? ['start' => $start, 'end' => $start + $length] : null;
     }
 }

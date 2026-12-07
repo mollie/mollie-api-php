@@ -149,6 +149,23 @@ class RequestSignerTest extends TestCase
     }
 
     #[Test]
+    public function it_accepts_a_pkcs8_v2_key_with_an_embedded_public_key(): void
+    {
+        // RFC 5958 OneAsymmetricKey (version 1) for the RFC 8032 test key; Node's crypto accepts the same DER.
+        $der = hex2bin('3051020101300506032b657004220420'.self::SEED_HEX.'812100'.self::PUBLIC_KEY_HEX);
+        $pem = "-----BEGIN PRIVATE KEY-----\n".chunk_split(base64_encode($der), 64, "\n")."-----END PRIVATE KEY-----\n";
+
+        $headers = (new RequestSigner($pem, fn () => new DateTimeImmutable(self::SIGNED_AT)))->headersFor(new Request(
+            'POST',
+            'https://api.mollie.com/v2/payments',
+            ['Idempotency-Key' => self::IDEMPOTENCY_KEY],
+            self::POST_BODY
+        ));
+
+        $this->assertSame(self::POST_SIGNATURE, $headers['X-Client-Signature']);
+    }
+
+    #[Test]
     public function it_rejects_keys_that_are_not_ed25519(): void
     {
         $this->expectException(LogicException::class);
