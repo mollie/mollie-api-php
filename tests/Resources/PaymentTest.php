@@ -2,6 +2,11 @@
 
 namespace Tests\Resources;
 
+use Mollie\Api\Fake\MockMollieClient;
+use Mollie\Api\Fake\MockResponse;
+use Mollie\Api\Http\PendingRequest;
+use Mollie\Api\Http\Requests\GetPaymentRequest;
+use Mollie\Api\Http\Requests\UpdatePaymentRequest;
 use Mollie\Api\MollieApiClient;
 use Mollie\Api\Resources\Payment;
 use Mollie\Api\Types\PaymentStatus;
@@ -10,6 +15,69 @@ use stdClass;
 
 class PaymentTest extends \PHPUnit\Framework\TestCase
 {
+    public function test_update_sends_only_fields_changed_since_hydration()
+    {
+        $paid = [
+            'resource' => 'payment',
+            'id' => 'tr_paid',
+            'mode' => 'live',
+            'status' => 'paid',
+            'amount' => ['value' => '10.00', 'currency' => 'EUR'],
+            'description' => 'First payment',
+            'method' => 'creditcard',
+            'redirectUrl' => 'https://example.org/return',
+            'webhookUrl' => 'https://example.org/webhooks/first-payment',
+            'metadata' => ['order' => ['id' => 1]],
+            'locale' => 'de_DE',
+        ];
+        $client = new MockMollieClient([
+            GetPaymentRequest::class => MockResponse::ok($paid),
+            UpdatePaymentRequest::class => MockResponse::ok($paid),
+        ]);
+
+        /** @var Payment $payment */
+        $payment = $client->send(new GetPaymentRequest('tr_paid'));
+        $payment->webhookUrl = 'https://example.org/webhooks/aftercare';
+        $payment->metadata->order->id = 2;
+        $payment->update();
+
+        $client->assertSent(function (PendingRequest $pendingRequest) {
+            if (! $pendingRequest->getRequest() instanceof UpdatePaymentRequest) {
+                return false;
+            }
+
+            $this->assertSame([
+                'webhookUrl' => 'https://example.org/webhooks/aftercare',
+                'metadata' => ['order' => ['id' => 2]],
+            ], json_decode((string) $pendingRequest->payload(), true));
+
+            return true;
+        });
+    }
+
+    public function test_update_sends_every_field_of_a_payment_that_was_not_hydrated()
+    {
+        $client = new MockMollieClient([
+            UpdatePaymentRequest::class => MockResponse::ok(['resource' => 'payment', 'id' => 'tr_manual']),
+        ]);
+
+        $payment = new Payment($client);
+        $payment->id = 'tr_manual';
+        $payment->mode = 'live';
+        $payment->description = 'Manual payment';
+        $payment->method = 'ideal';
+        $payment->update();
+
+        $client->assertSent(function (PendingRequest $pendingRequest) {
+            $this->assertSame(
+                ['description' => 'Manual payment', 'method' => 'ideal'],
+                json_decode((string) $pendingRequest->payload(), true)
+            );
+
+            return true;
+        });
+    }
+
     /**
      * @param  string  $status
      * @param  string  $function

@@ -4,6 +4,7 @@ namespace Mollie\Api\Resources;
 
 use Mollie\Api\Http\Requests\CancelSubscriptionRequest;
 use Mollie\Api\Http\Requests\DynamicGetRequest;
+use Mollie\Api\Traits\SendsOnlyChangedFields;
 use Mollie\Api\Types\SubscriptionStatus;
 
 /**
@@ -11,6 +12,8 @@ use Mollie\Api\Types\SubscriptionStatus;
  */
 class Subscription extends BaseResource
 {
+    use SendsOnlyChangedFields;
+
     /**
      * @var string
      */
@@ -97,7 +100,7 @@ class Subscription extends BaseResource
     /**
      * Contains an optional 'webhookUrl'.
      *
-     * @var \stdClass|null
+     * @var string|null
      */
     public $webhookUrl;
 
@@ -118,18 +121,21 @@ class Subscription extends BaseResource
      */
     public function update(): ?Subscription
     {
-        $body = [
-            'amount' => $this->amount,
+        return $this->connector->subscriptions->update($this->customerId, $this->id, $this->changedUpdatableFields());
+    }
+
+    protected function updatableFields(): array
+    {
+        return [
+            'amount' => $this->amount instanceof \stdClass ? (array) $this->amount : $this->amount,
             'times' => $this->times,
             'startDate' => $this->startDate,
             'webhookUrl' => $this->webhookUrl,
             'description' => $this->description,
             'mandateId' => $this->mandateId,
-            'metadata' => $this->metadata,
+            'metadata' => $this->metadata instanceof \stdClass ? (array) $this->metadata : $this->metadata,
             'interval' => $this->interval,
         ];
-
-        return $this->connector->subscriptions->update($this->customerId, $this->id, $body);
     }
 
     /**
