@@ -6,6 +6,7 @@ namespace Mollie\Api\Resources;
 
 use Mollie\Api\Exceptions\ApiException;
 use Mollie\Api\Traits\HasMode;
+use Mollie\Api\Traits\SendsOnlyChangedFields;
 
 /**
  * @property \Mollie\Api\MollieApiClient $connector
@@ -13,6 +14,7 @@ use Mollie\Api\Traits\HasMode;
 class Customer extends BaseResource
 {
     use HasMode;
+    use SendsOnlyChangedFields;
 
     public string $id;
 
@@ -49,15 +51,18 @@ class Customer extends BaseResource
      */
     public function update(): ?Customer
     {
-        $body = [
+        /** @var null|Customer */
+        return $this->connector->customers->update($this->id, $this->changedUpdatableFields());
+    }
+
+    protected function updatableFields(): array
+    {
+        return [
             'name' => $this->name,
             'email' => $this->email,
             'locale' => $this->locale,
             'metadata' => $this->metadata instanceof \stdClass ? (array) $this->metadata : $this->metadata,
         ];
-
-        /** @var null|Customer */
-        return $this->connector->customers->update($this->id, $body);
     }
 
     /**
