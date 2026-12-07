@@ -119,13 +119,13 @@ class Subscription extends BaseResource
     public function update(): ?Subscription
     {
         $body = [
-            'amount' => $this->amount,
+            'amount' => $this->amount instanceof \stdClass ? (array) $this->amount : $this->amount,
             'times' => $this->times,
             'startDate' => $this->startDate,
             'webhookUrl' => $this->webhookUrl,
             'description' => $this->description,
             'mandateId' => $this->mandateId,
-            'metadata' => $this->metadata,
+            'metadata' => $this->metadata instanceof \stdClass ? (array) $this->metadata : $this->metadata,
             'interval' => $this->interval,
         ];
 

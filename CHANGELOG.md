@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/mollie/mollie-api-php/compare/v3.17.0...HEAD)
 
+### Fixed
+
+- `Customer::update()` and `Subscription::update()` no longer throw a `TypeError` when the retrieved resource has metadata (backport of [#958](https://github.com/mollie/mollie-api-php/pull/958)). On v3, `Subscription::update()` also failed on the retrieved `amount`, which is fixed the same way.
+
 ## [v3.17.0](https://github.com/mollie/mollie-api-php/compare/v3.16.1...v3.17.0) - 2026-11-23
 
 Backports the Mollie API additions in [#951](https://github.com/mollie/mollie-api-php/pull/951).

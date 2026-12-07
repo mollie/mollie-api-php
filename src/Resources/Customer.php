@@ -70,7 +70,7 @@ class Customer extends BaseResource
             'name' => $this->name,
             'email' => $this->email,
             'locale' => $this->locale,
-            'metadata' => $this->metadata,
+            'metadata' => $this->metadata instanceof \stdClass ? (array) $this->metadata : $this->metadata,
         ];
 
         /** @var null|Customer */
