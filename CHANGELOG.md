@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `Payment::update()` now sends only the fields that changed since the payment was fetched, instead of resending unchanged values such as `method` and `locale`. Payments created by hand, without being fetched, still send every field. ([#959](https://github.com/mollie/mollie-api-php/issues/959))
+- `Customer::update()`, `Subscription::update()` and `Profile::update()` now also send only the fields that changed since the resource was fetched. ([#959](https://github.com/mollie/mollie-api-php/issues/959))
+- `Customer::update()` and `Subscription::update()` no longer throw a `TypeError` when the retrieved resource has metadata, and `Subscription::update()` no longer throws one for every retrieved subscription because of its `amount`.
 
 ## [v3.17.0](https://github.com/mollie/mollie-api-php/compare/v3.16.1...v3.17.0) - 2026-11-23
 

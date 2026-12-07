@@ -3,11 +3,11 @@
 namespace Mollie\Api\Resources;
 
 use Mollie\Api\Contracts\EmbeddedResourcesContract;
-use Mollie\Api\Contracts\ResourceOrigin;
 use Mollie\Api\Exceptions\ApiException;
 use Mollie\Api\Http\Requests\DynamicGetRequest;
 use Mollie\Api\Http\Requests\UpdatePaymentRequest;
 use Mollie\Api\Traits\HasMode;
+use Mollie\Api\Traits\SendsOnlyChangedFields;
 use Mollie\Api\Types\PaymentMethod;
 use Mollie\Api\Types\PaymentStatus;
 use Mollie\Api\Types\SequenceType;
@@ -18,6 +18,7 @@ use Mollie\Api\Types\SequenceType;
 class Payment extends BaseResource implements EmbeddedResourcesContract
 {
     use HasMode;
+    use SendsOnlyChangedFields;
 
     /**
      * Id of the payment (on the Mollie platform).
@@ -296,14 +297,6 @@ class Payment extends BaseResource implements EmbeddedResourcesContract
      * @var string|null
      */
     public $restrictPaymentMethodsToCountry;
-
-    /**
-     * JSON-encoded updatable fields as hydrated from the API, or null when this
-     * payment was not hydrated, in which case update() sends every field.
-     *
-     * @var array<string, string|false>|null
-     */
-    private ?array $hydratedUpdatableFields = null;
 
     /**
      * @var \stdClass
@@ -728,15 +721,7 @@ class Payment extends BaseResource implements EmbeddedResourcesContract
      */
     public function update(): Payment
     {
-        $fields = $this->updatableFields();
-
-        if ($this->hydratedUpdatableFields !== null) {
-            $fields = array_filter(
-                $fields,
-                fn ($value, $key) => json_encode($value) !== ($this->hydratedUpdatableFields[$key] ?? null),
-                ARRAY_FILTER_USE_BOTH
-            );
-        }
+        $fields = $this->changedUpdatableFields();
 
         $updateRequest = (new UpdatePaymentRequest(
             $this->id,
@@ -757,20 +742,7 @@ class Payment extends BaseResource implements EmbeddedResourcesContract
             ->send($updateRequest);
     }
 
-    /**
-     * The hydrator sets the origin right after filling the properties, so this
-     * records the values update() compares against to send only changed fields.
-     *
-     * @return $this
-     */
-    public function setOrigin(?ResourceOrigin $origin)
-    {
-        $this->hydratedUpdatableFields = array_map('json_encode', $this->updatableFields());
-
-        return parent::setOrigin($origin);
-    }
-
-    private function updatableFields(): array
+    protected function updatableFields(): array
     {
         $fields = [
             'description' => $this->description,

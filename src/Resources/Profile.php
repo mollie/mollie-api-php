@@ -4,6 +4,7 @@ namespace Mollie\Api\Resources;
 
 use Mollie\Api\Exceptions\ApiException;
 use Mollie\Api\Http\Requests\DynamicGetRequest;
+use Mollie\Api\Traits\SendsOnlyChangedFields;
 use Mollie\Api\Types\ProfileStatus;
 
 /**
@@ -11,6 +12,8 @@ use Mollie\Api\Types\ProfileStatus;
  */
 class Profile extends BaseResource
 {
+    use SendsOnlyChangedFields;
+
     /**
      * @var string
      */
@@ -104,7 +107,12 @@ class Profile extends BaseResource
      */
     public function update(): ?Profile
     {
-        $body = [
+        return $this->connector->profiles->update($this->id, $this->changedUpdatableFields());
+    }
+
+    protected function updatableFields(): array
+    {
+        return [
             'name' => $this->name,
             'website' => $this->website,
             'email' => $this->email,
@@ -112,8 +120,6 @@ class Profile extends BaseResource
             'businessCategory' => $this->businessCategory,
             'mode' => $this->mode,
         ];
-
-        return $this->connector->profiles->update($this->id, $body);
     }
 
     /**
