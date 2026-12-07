@@ -60,6 +60,8 @@ trait SendsRequests
 
         $pendingRequest = (new DataTransformer)->transform($pendingRequest);
 
+        $pendingRequest = $this->signRequest($pendingRequest);
+
         $lastException = null;
 
         for ($attempt = 0; $attempt <= $this->retryStrategy->maxRetries(); $attempt++) {
