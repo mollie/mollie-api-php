@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Draft Transfers API: `$client->businessAccountDraftTransfers` creates, lists, retrieves and cancels draft transfers, with matching request classes, the `BusinessAccountDraftTransfer` resource and `BusinessAccountDraftTransferStatus`. Embedded entities of `business-account-draft-transfer.*` webhook events hydrate to `BusinessAccountDraftTransfer`.
 - Unmatched Credit Transfers API (private beta): `$client->unmatchedCreditTransfers` lists and retrieves unmatched credit transfers and matches them to payments or returns them, with matching request classes, the `UnmatchedCreditTransfer` and `UnmatchedCreditTransferAction` resources and `UnmatchedCreditTransferStatus`. Embedded entities of `unmatched-credit-transfer.*` webhook events hydrate to these resources.
 - Reports API (private beta): `$client->reports` requests a report and retrieves it, with `CreateReportRequest`, `GetReportRequest`, the `Report` resource and `ReportStatus`. Creating a report returns no body (202 Accepted). Embedded entities of `report.*` webhook events hydrate to `Report`.
+- `OnboardingEndpointCollection::submit()` and `SubmitOnboardingDataRequest` for `POST /onboarding/me`, which submits organization and profile data for onboarding.
 
 ### Fixed
 

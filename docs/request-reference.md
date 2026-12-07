@@ -243,6 +243,10 @@ For detailed parameter information, use your IDE's autocomplete features, or ref
 - **CreateReportRequest** - Request a report. Mollie answers 202 Accepted without a body
 - **GetReportRequest** - Retrieve a report
 
+## Onboarding
+
+- **SubmitOnboardingDataRequest** - Submit onboarding data for the organization
+
 ## See Also
 
 - [Requests Documentation](requests.md) - General information about using requests
