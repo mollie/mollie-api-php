@@ -159,6 +159,7 @@ class ResourceRegistry
             Payout::class => 'payouts',
             Profile::class => 'profiles',
             Refund::class => 'refunds',
+            Report::class => 'reports',
             Route::class => 'routes',
             SalesInvoice::class => 'sales-invoices',
             Session::class => 'sessions',
