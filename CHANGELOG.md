@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/mollie/mollie-api-php/compare/v3.17.0...HEAD)
 
+### Added
+
+- Opt-in Ed25519 request signing: `MollieApiClient::setRequestSigningKey()` adds the `X-Client-Signature` and `X-Client-Signed-At` headers to every live-mode request. Requires `ext-sodium`. See `docs/request-signing.md`.
+
 ## [v3.17.0](https://github.com/mollie/mollie-api-php/compare/v3.16.1...v3.17.0) - 2026-11-23
 
 Backports the Mollie API additions in [#951](https://github.com/mollie/mollie-api-php/pull/951).

@@ -56,6 +56,7 @@ use Mollie\Api\Idempotency\DefaultIdempotencyKeyGenerator;
 use Mollie\Api\Traits\HandlesAuthentication;
 use Mollie\Api\Traits\HandlesDebugging;
 use Mollie\Api\Traits\HandlesIdempotency;
+use Mollie\Api\Traits\HandlesRequestSigning;
 use Mollie\Api\Traits\HandlesTestmode;
 use Mollie\Api\Traits\HandlesVersions;
 use Mollie\Api\Traits\HasEndpoints;
@@ -122,6 +123,7 @@ class MollieApiClient implements Connector, DefinesTrustedOrigins
     use HandlesAuthentication;
     use HandlesDebugging;
     use HandlesIdempotency;
+    use HandlesRequestSigning;
     use HandlesTestmode;
     use HandlesVersions;
     use HasEndpoints;
