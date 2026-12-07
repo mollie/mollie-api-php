@@ -11,6 +11,7 @@ use Mollie\Api\Resources\BusinessAccountDraftTransfer;
 use Mollie\Api\Resources\BusinessAccountTransfer;
 use Mollie\Api\Resources\Dispute;
 use Mollie\Api\Resources\File;
+use Mollie\Api\Resources\Report;
 use Mollie\Api\Resources\UnmatchedCreditTransfer;
 use Mollie\Api\Resources\UnmatchedCreditTransferAction;
 use Mollie\Api\Webhooks\Events\BusinessAccountCreated;
@@ -30,6 +31,8 @@ use Mollie\Api\Webhooks\Events\DisputeUpdated;
 use Mollie\Api\Webhooks\Events\FileAccepted;
 use Mollie\Api\Webhooks\Events\FileFailed;
 use Mollie\Api\Webhooks\Events\FileRejected;
+use Mollie\Api\Webhooks\Events\ReportCompleted;
+use Mollie\Api\Webhooks\Events\ReportFailed;
 use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferExpired;
 use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferMatchCompleted;
 use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferMatched;
@@ -77,6 +80,8 @@ class WebhookEntityHydrationTest extends TestCase
             'UnmatchedCreditTransferMatchFailed' => [UnmatchedCreditTransferMatchFailed::class, 'unmatched-credit-transfer-action', UnmatchedCreditTransferAction::class],
             'UnmatchedCreditTransferReturnCompleted' => [UnmatchedCreditTransferReturnCompleted::class, 'unmatched-credit-transfer-action', UnmatchedCreditTransferAction::class],
             'UnmatchedCreditTransferReturnFailed' => [UnmatchedCreditTransferReturnFailed::class, 'unmatched-credit-transfer-action', UnmatchedCreditTransferAction::class],
+            'ReportCompleted' => [ReportCompleted::class, 'report', Report::class],
+            'ReportFailed' => [ReportFailed::class, 'report', Report::class],
         ];
     }
 

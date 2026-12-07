@@ -238,6 +238,11 @@ For detailed parameter information, use your IDE's autocomplete features, or ref
 - **MatchUnmatchedCreditTransferRequest** - Match an unmatched credit transfer to payments
 - **ReturnUnmatchedCreditTransferRequest** - Return an unmatched credit transfer to its sender
 
+## Reports
+
+- **CreateReportRequest** - Request a report. Mollie answers 202 Accepted without a body
+- **GetReportRequest** - Retrieve a report
+
 ## See Also
 
 - [Requests Documentation](requests.md) - General information about using requests

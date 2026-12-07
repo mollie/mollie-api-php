@@ -49,6 +49,7 @@ use Mollie\Api\EndpointCollection\PermissionEndpointCollection;
 use Mollie\Api\EndpointCollection\ProfileEndpointCollection;
 use Mollie\Api\EndpointCollection\ProfileMethodEndpointCollection;
 use Mollie\Api\EndpointCollection\RefundEndpointCollection;
+use Mollie\Api\EndpointCollection\ReportEndpointCollection;
 use Mollie\Api\EndpointCollection\SalesInvoiceEndpointCollection;
 use Mollie\Api\EndpointCollection\SessionEndpointCollection;
 use Mollie\Api\EndpointCollection\SettlementCaptureEndpointCollection;
@@ -144,6 +145,7 @@ use Mollie\Api\Utils\Url;
  * @property PayeeVerificationEndpointCollection $payeeVerifications
  * @property BusinessAccountDraftTransferEndpointCollection $businessAccountDraftTransfers
  * @property UnmatchedCreditTransferEndpointCollection $unmatchedCreditTransfers
+ * @property ReportEndpointCollection $reports
  * @property HttpAdapterContract $httpClient
  */
 class MollieApiClient implements Connector, DefinesTrustedOrigins
