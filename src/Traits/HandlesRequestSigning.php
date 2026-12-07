@@ -13,7 +13,7 @@ trait HandlesRequestSigning
     protected ?RequestSigner $requestSigner = null;
 
     /**
-     * Sign every live-mode request with the X-Client-Signature and X-Client-Signed-At headers.
+     * Sign every request with the X-Client-Signature and X-Client-Signed-At headers.
      *
      * @param  RequestSigner|string  $privateKey  An Ed25519 private key in PEM (PKCS#8) format, or a configured signer.
      */
@@ -44,7 +44,7 @@ trait HandlesRequestSigning
      */
     protected function signRequest(PendingRequest $pendingRequest): PendingRequest
     {
-        if ($this->requestSigner === null || $pendingRequest->getTestmode()) {
+        if ($this->requestSigner === null) {
             return $pendingRequest;
         }
 
