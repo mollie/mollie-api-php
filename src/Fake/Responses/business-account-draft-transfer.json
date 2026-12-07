@@ -28,7 +28,7 @@
   "deletedAt": null,
   "_links": {
     "self": {
-      "href": "https://api.mollie.com/v2/business-accounts/draft-transfers/{{ RESOURCE_ID }}",
+      "href": "https://api.mollie.com/v2/business-accounts/draft-transfers/badrt_87GByBuj4UCcUTEbs6aGJ",
       "type": "application/hal+json"
     }
   }
