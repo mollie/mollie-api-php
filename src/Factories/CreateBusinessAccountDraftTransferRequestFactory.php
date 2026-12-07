@@ -15,8 +15,7 @@ class CreateBusinessAccountDraftTransferRequestFactory extends RequestFactory
             $this->payload('creditor'),
             $this->transformFromPayload('amount', fn ($item) => MoneyFactory::new($item)->create()),
             $this->payload('description'),
-            $this->payload('scheduledExecutionDate'),
-            $this->payload('debtor')
+            $this->payload('scheduledExecutionDate')
         );
     }
 }

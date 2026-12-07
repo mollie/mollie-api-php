@@ -36,9 +36,8 @@ class CreateBusinessAccountDraftTransferRequest extends ResourceHydratableReques
         private string $debtorIban,
         private array $creditor,
         private Money $amount,
-        private ?string $description = null,
+        private string $description,
         private ?string $scheduledExecutionDate = null,
-        private ?array $debtor = null,
     ) {
     }
 
@@ -50,7 +49,6 @@ class CreateBusinessAccountDraftTransferRequest extends ResourceHydratableReques
             'amount' => $this->amount,
             'description' => $this->description,
             'scheduledExecutionDate' => $this->scheduledExecutionDate,
-            'debtor' => $this->debtor,
         ];
     }
 
