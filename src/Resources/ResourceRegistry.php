@@ -152,6 +152,8 @@ class ResourceRegistry
             ClientLink::class => 'client-links',
             ConnectBalanceTransfer::class => 'connect-balance-transfers',
             Customer::class => 'customers',
+            Dispute::class => 'disputes',
+            DisputeDefense::class => 'dispute-defenses',
             Invoice::class => 'invoices',
             Issuer::class => 'issuers',
             Mandate::class => 'mandates',

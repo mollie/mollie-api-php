@@ -1,16 +1,68 @@
 {
   "resource": "dispute",
   "id": "{{ RESOURCE_ID }}",
-  "status": "open",
-  "createdAt": "2023-12-25T10:30:54+00:00",
+  "mode": "live",
+  "createdAt": "2024-02-12T11:58:35.0Z",
+  "updatedAt": "2026-01-15T10:30:00Z",
+  "responseDueBefore": "2024-02-12T12:13:35.0Z",
+  "reason": {
+    "code": "4855",
+    "description": "Goods or services not provided or not as described"
+  },
+  "status": "response-required",
+  "amount": {
+    "value": "12.34",
+    "currency": "EUR"
+  },
+  "paymentId": "tr_5B8cwPMGnU6qLbRvo7qEZo",
   "_links": {
     "self": {
-      "href": "...",
+      "href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo",
+      "type": "application/hal+json"
+    },
+    "payment": {
+      "href": "https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo",
+      "type": "application/hal+json"
+    },
+    "defenses": {
+      "href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses",
       "type": "application/hal+json"
     },
     "documentation": {
-      "href": "...",
+      "href": "https://docs.mollie.com/reference/v2/disputes-api/get-dispute",
       "type": "text/html"
     }
+  },
+  "_embedded": {
+    "evidence": [
+      {
+        "resource": "evidence",
+        "type": "file",
+        "id": "dspe_abc123",
+        "fileId": "file_1A2B3C4D5E",
+        "description": "Screenshot of the delivery confirmation",
+        "_links": {
+          "download": {
+            "href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/evidence-downloads/abcde12345",
+            "type": "application/pdf",
+            "expiresAt": "2024-02-12T12:23:35.0Z"
+          }
+        }
+      },
+      {
+        "resource": "evidence",
+        "type": "file",
+        "id": "dspe_def456",
+        "fileId": "file_6F7G8H9I0J",
+        "description": null,
+        "_links": {
+          "download": {
+            "href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/evidence-downloads/fghij67890",
+            "type": "image/png",
+            "expiresAt": "2024-02-12T12:23:35.0Z"
+          }
+        }
+      }
+    ]
   }
 }

@@ -1,0 +1,31 @@
+{
+  "resource": "dispute-defense",
+  "id": "{{ RESOURCE_ID }}",
+  "mode": "live",
+  "status": "completed",
+  "createdAt": "2024-02-12T11:58:35.0Z",
+  "submitter": "me",
+  "description": "Customer received the product and used it for several weeks before claiming a dispute",
+  "evidence": [
+    {
+      "fileId": "file_1A2B3C4D5E",
+      "description": "Shipping confirmation",
+      "type": "shipping-proof"
+    },
+    {
+      "fileId": "file_2F3G4H5I6J",
+      "description": "Customer communication",
+      "type": "customer-communication"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses/dspd_5B8cwPMGnU6qLbRvo7qEZo",
+      "type": "application/hal+json"
+    },
+    "documentation": {
+      "href": "https://docs.mollie.com/reference/v2/disputes-api/get-defense",
+      "type": "text/html"
+    }
+  }
+}

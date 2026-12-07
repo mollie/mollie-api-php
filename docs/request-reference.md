@@ -179,6 +179,16 @@ $payment = $mollie->send($request);
 
 For detailed parameter information, use your IDE's autocomplete features, or refer to the [Official API documentation](https://docs.mollie.com/reference/overview).
 
+## Disputes
+
+- **ListDisputesRequest** - List disputes
+- **GetDisputeRequest** - Retrieve a dispute
+- **ListPaymentDisputesRequest** - List the disputes of a payment
+- **CreateDisputeResolutionRequest** - Resolve a dispute, such as by accepting the loss
+- **ListDisputeDefensesRequest** - List the defenses of a dispute
+- **CreateDisputeDefenseRequest** - Submit a defense for a dispute
+- **GetDisputeDefenseRequest** - Retrieve a dispute defense
+
 ## See Also
 
 - [Requests Documentation](requests.md) - General information about using requests

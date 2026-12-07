@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Webhooks;
+
+use Mollie\Api\Fake\MockMollieClient;
+use Mollie\Api\Fake\MockResponse;
+use Mollie\Api\Resources\Dispute;
+use Mollie\Api\Webhooks\Events\DisputeCreated;
+use Mollie\Api\Webhooks\Events\DisputeResolved;
+use Mollie\Api\Webhooks\Events\DisputeUpdated;
+use Mollie\Api\Webhooks\WebhookEventMapper;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Webhook events of the API families added with their endpoints hydrate their
+ * embedded entity to the matching resource instead of AnyResource.
+ */
+class WebhookEntityHydrationTest extends TestCase
+{
+    public static function events(): array
+    {
+        return [
+            'DisputeCreated' => [DisputeCreated::class, 'dispute', Dispute::class],
+            'DisputeResolved' => [DisputeResolved::class, 'dispute', Dispute::class],
+            'DisputeUpdated' => [DisputeUpdated::class, 'dispute', Dispute::class],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('events')]
+    public function embedded_entity_hydrates_to_its_resource(string $eventClass, string $fake, string $resourceClass): void
+    {
+        $payload = [
+            'id' => 'event_GvJ8WHrp5isUdRub9CJyH',
+            'type' => $eventClass::type(),
+            'entityId' => 'entity_123',
+            'createdAt' => '2026-01-01T12:00:00+00:00',
+            '_embedded' => ['entity' => MockResponse::ok($fake, 'entity_123')->json()],
+        ];
+
+        $event = (new WebhookEventMapper)->processPayload($payload);
+
+        $this->assertInstanceOf($eventClass, $event);
+        $resource = $event->asResource(new MockMollieClient);
+        $this->assertInstanceOf($resourceClass, $resource);
+        $this->assertSame('entity_123', get_object_vars($resource)['id'] ?? null);
+    }
+}
