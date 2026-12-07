@@ -5,6 +5,7 @@ namespace Mollie\Api\Traits;
 use Mollie\Api\EndpointCollection\BalanceEndpointCollection;
 use Mollie\Api\EndpointCollection\BalanceReportEndpointCollection;
 use Mollie\Api\EndpointCollection\BalanceTransactionEndpointCollection;
+use Mollie\Api\EndpointCollection\BillingConfigurationEndpointCollection;
 use Mollie\Api\EndpointCollection\CapabilityEndpointCollection;
 use Mollie\Api\EndpointCollection\ChargebackEndpointCollection;
 use Mollie\Api\EndpointCollection\ClientEndpointCollection;
@@ -16,6 +17,7 @@ use Mollie\Api\EndpointCollection\DisputeDefenseEndpointCollection;
 use Mollie\Api\EndpointCollection\DisputeEndpointCollection;
 use Mollie\Api\EndpointCollection\FileEndpointCollection;
 use Mollie\Api\EndpointCollection\InvoiceEndpointCollection;
+use Mollie\Api\EndpointCollection\InvoiceTemplateEndpointCollection;
 use Mollie\Api\EndpointCollection\MandateEndpointCollection;
 use Mollie\Api\EndpointCollection\MethodEndpointCollection;
 use Mollie\Api\EndpointCollection\MethodIssuerEndpointCollection;
@@ -44,6 +46,7 @@ use Mollie\Api\EndpointCollection\SettlementPaymentEndpointCollection;
 use Mollie\Api\EndpointCollection\SettlementRefundEndpointCollection;
 use Mollie\Api\EndpointCollection\SubscriptionEndpointCollection;
 use Mollie\Api\EndpointCollection\SubscriptionPaymentEndpointCollection;
+use Mollie\Api\EndpointCollection\TaxSchemeEndpointCollection;
 use Mollie\Api\EndpointCollection\TerminalEndpointCollection;
 use Mollie\Api\EndpointCollection\TerminalPairingCodeEndpointCollection;
 use Mollie\Api\EndpointCollection\WalletEndpointCollection;
@@ -114,6 +117,9 @@ trait HasEndpoints
             'paymentDisputes' => PaymentDisputeEndpointCollection::class,
             'disputeDefenses' => DisputeDefenseEndpointCollection::class,
             'files' => FileEndpointCollection::class,
+            'invoiceTemplates' => InvoiceTemplateEndpointCollection::class,
+            'taxSchemes' => TaxSchemeEndpointCollection::class,
+            'billingConfigurations' => BillingConfigurationEndpointCollection::class,
         ];
 
         foreach ($endpointClasses as $name => $class) {

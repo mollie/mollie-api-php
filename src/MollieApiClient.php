@@ -10,6 +10,7 @@ use Mollie\Api\Contracts\MollieHttpAdapterPickerContract;
 use Mollie\Api\EndpointCollection\BalanceEndpointCollection;
 use Mollie\Api\EndpointCollection\BalanceReportEndpointCollection;
 use Mollie\Api\EndpointCollection\BalanceTransactionEndpointCollection;
+use Mollie\Api\EndpointCollection\BillingConfigurationEndpointCollection;
 use Mollie\Api\EndpointCollection\CapabilityEndpointCollection;
 use Mollie\Api\EndpointCollection\ChargebackEndpointCollection;
 use Mollie\Api\EndpointCollection\ClientEndpointCollection;
@@ -21,6 +22,7 @@ use Mollie\Api\EndpointCollection\DisputeDefenseEndpointCollection;
 use Mollie\Api\EndpointCollection\DisputeEndpointCollection;
 use Mollie\Api\EndpointCollection\FileEndpointCollection;
 use Mollie\Api\EndpointCollection\InvoiceEndpointCollection;
+use Mollie\Api\EndpointCollection\InvoiceTemplateEndpointCollection;
 use Mollie\Api\EndpointCollection\MandateEndpointCollection;
 use Mollie\Api\EndpointCollection\MethodEndpointCollection;
 use Mollie\Api\EndpointCollection\MethodIssuerEndpointCollection;
@@ -49,6 +51,7 @@ use Mollie\Api\EndpointCollection\SettlementPaymentEndpointCollection;
 use Mollie\Api\EndpointCollection\SettlementRefundEndpointCollection;
 use Mollie\Api\EndpointCollection\SubscriptionEndpointCollection;
 use Mollie\Api\EndpointCollection\SubscriptionPaymentEndpointCollection;
+use Mollie\Api\EndpointCollection\TaxSchemeEndpointCollection;
 use Mollie\Api\EndpointCollection\TerminalEndpointCollection;
 use Mollie\Api\EndpointCollection\TerminalPairingCodeEndpointCollection;
 use Mollie\Api\EndpointCollection\WalletEndpointCollection;
@@ -124,6 +127,9 @@ use Mollie\Api\Utils\Url;
  * @property PaymentDisputeEndpointCollection $paymentDisputes
  * @property DisputeDefenseEndpointCollection $disputeDefenses
  * @property FileEndpointCollection $files
+ * @property InvoiceTemplateEndpointCollection $invoiceTemplates
+ * @property TaxSchemeEndpointCollection $taxSchemes
+ * @property BillingConfigurationEndpointCollection $billingConfigurations
  * @property HttpAdapterContract $httpClient
  */
 class MollieApiClient implements Connector, DefinesTrustedOrigins

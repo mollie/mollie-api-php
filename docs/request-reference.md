@@ -195,6 +195,21 @@ For detailed parameter information, use your IDE's autocomplete features, or ref
 - **GetFileRequest** - Retrieve an uploaded file
 - **UploadFileRequest** - Upload a file, such as dispute evidence, as multipart/form-data
 
+## Connect Billing
+
+- **CreateInvoiceTemplateRequest** - Create an invoice template
+- **ListInvoiceTemplatesRequest** - List invoice templates
+- **GetInvoiceTemplateRequest** - Retrieve an invoice template
+- **UpdateInvoiceTemplateRequest** - Update an invoice template
+- **DeleteInvoiceTemplateRequest** - Delete an invoice template
+- **CreateTaxSchemeRequest** - Create a tax scheme
+- **ListTaxSchemesRequest** - List tax schemes
+- **GetTaxSchemeRequest** - Retrieve a tax scheme
+- **UpdateTaxSchemeRequest** - Update a tax scheme
+- **DeleteTaxSchemeRequest** - Delete a tax scheme
+- **GetBillingConfigurationRequest** - Retrieve a client's billing configuration
+- **UpdateBillingConfigurationRequest** - Update a client's billing configuration
+
 ## See Also
 
 - [Requests Documentation](requests.md) - General information about using requests
