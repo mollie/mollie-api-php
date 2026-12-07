@@ -12,6 +12,7 @@ use Mollie\Api\Http\Data\PaymentStatusReason;
 use Mollie\Api\Http\Requests\DynamicGetRequest;
 use Mollie\Api\Http\Requests\UpdatePaymentRequest;
 use Mollie\Api\Traits\HasMode;
+use Mollie\Api\Traits\SendsOnlyChangedFields;
 use Mollie\Api\Types\PaymentMethod;
 use Mollie\Api\Types\PaymentStatus;
 use Mollie\Api\Types\SequenceType;
@@ -23,6 +24,7 @@ use Mollie\Api\Utils\Utility;
 class Payment extends BaseResource implements EmbeddedResourcesContract
 {
     use HasMode;
+    use SendsOnlyChangedFields;
 
     public string $id;
 
@@ -422,30 +424,45 @@ class Payment extends BaseResource implements EmbeddedResourcesContract
      */
     public function update(): Payment
     {
-        $additional = [];
-        if ($this->method === PaymentMethod::Banktransfer || $this->method === PaymentMethod::Banktransfer->value) {
-            $additional['dueDate'] = $this->dueDate;
-        }
-
-        $method = $this->method instanceof PaymentMethod ? $this->method->value : $this->method;
+        $fields = $this->changedUpdatableFields();
 
         $updateRequest = (new UpdatePaymentRequest(
             $this->id,
-            $this->description,
-            $this->redirectUrl,
-            $this->cancelUrl,
-            $this->webhookUrl,
-            (array) $this->metadata,
-            $method,
-            $this->locale,
-            $this->restrictPaymentMethodsToCountry,
-            $additional
+            $fields['description'] ?? null,
+            $fields['redirectUrl'] ?? null,
+            $fields['cancelUrl'] ?? null,
+            $fields['webhookUrl'] ?? null,
+            $fields['metadata'] ?? null,
+            $fields['method'] ?? null,
+            $fields['locale'] ?? null,
+            $fields['restrictPaymentMethodsToCountry'] ?? null,
+            array_intersect_key($fields, ['dueDate' => true])
         ))->test($this->isInTestmode());
 
         /** @var Payment */
         return $this
             ->connector
             ->send($updateRequest);
+    }
+
+    protected function updatableFields(): array
+    {
+        $fields = [
+            'description' => $this->description ?? null,
+            'redirectUrl' => $this->redirectUrl,
+            'cancelUrl' => $this->cancelUrl,
+            'webhookUrl' => $this->webhookUrl,
+            'metadata' => (array) $this->metadata,
+            'method' => $this->method instanceof PaymentMethod ? $this->method->value : $this->method,
+            'locale' => $this->locale,
+            'restrictPaymentMethodsToCountry' => $this->restrictPaymentMethodsToCountry,
+        ];
+
+        if ($fields['method'] === PaymentMethod::Banktransfer->value) {
+            $fields['dueDate'] = $this->dueDate;
+        }
+
+        return $fields;
     }
 
     public function getAmountCaptured(): float
