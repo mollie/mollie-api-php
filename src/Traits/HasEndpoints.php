@@ -6,6 +6,8 @@ use Mollie\Api\EndpointCollection\BalanceEndpointCollection;
 use Mollie\Api\EndpointCollection\BalanceReportEndpointCollection;
 use Mollie\Api\EndpointCollection\BalanceTransactionEndpointCollection;
 use Mollie\Api\EndpointCollection\BillingConfigurationEndpointCollection;
+use Mollie\Api\EndpointCollection\BusinessAccountEndpointCollection;
+use Mollie\Api\EndpointCollection\BusinessAccountTransactionEndpointCollection;
 use Mollie\Api\EndpointCollection\CapabilityEndpointCollection;
 use Mollie\Api\EndpointCollection\ChargebackEndpointCollection;
 use Mollie\Api\EndpointCollection\ClientEndpointCollection;
@@ -120,6 +122,8 @@ trait HasEndpoints
             'invoiceTemplates' => InvoiceTemplateEndpointCollection::class,
             'taxSchemes' => TaxSchemeEndpointCollection::class,
             'billingConfigurations' => BillingConfigurationEndpointCollection::class,
+            'businessAccounts' => BusinessAccountEndpointCollection::class,
+            'businessAccountTransactions' => BusinessAccountTransactionEndpointCollection::class,
         ];
 
         foreach ($endpointClasses as $name => $class) {

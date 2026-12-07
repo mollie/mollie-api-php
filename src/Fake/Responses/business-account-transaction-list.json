@@ -1,0 +1,69 @@
+{
+  "count": 2,
+  "_embedded": {
+    "transactions": [
+      {
+        "resource": "business-account-transaction",
+        "id": "batr_jzQPWFaiDhzpkBcAeKEZH",
+        "businessAccountId": "ba_nopqrstuvwxyz23456789A",
+        "mode": "live",
+        "creditDebitIndicator": "debit",
+        "type": "bank-transfer",
+        "amount": {
+          "currency": "EUR",
+          "value": "100.00"
+        },
+        "description": "Payment for services",
+        "counterparty": {
+          "identifier": "NL02ABNA0123456789",
+          "name": "Beneficiary Name"
+        },
+        "afterBalance": {
+          "total": {
+            "currency": "EUR",
+            "value": "4900.00"
+          }
+        },
+        "processedAt": "2025-02-26T08:00:00+00:00",
+        "createdAt": "2025-02-26T08:15:00+00:00"
+      },
+      {
+        "resource": "business-account-transaction",
+        "id": "batr_87GByBuj4UCcUTEbs6aGJ",
+        "businessAccountId": "ba_nopqrstuvwxyz23456789A",
+        "mode": "live",
+        "creditDebitIndicator": "credit",
+        "type": "bank-transfer",
+        "amount": {
+          "currency": "EUR",
+          "value": "250.00"
+        },
+        "description": "Bank transfer received",
+        "counterparty": {
+          "identifier": "NL91ABNA0417164300",
+          "name": "Jan Jansen"
+        },
+        "afterBalance": {
+          "total": {
+            "currency": "EUR",
+            "value": "5250.00"
+          }
+        },
+        "processedAt": "2025-02-26T10:30:00+00:00",
+        "createdAt": "2025-02-26T10:30:00+00:00"
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "...",
+      "type": "application/hal+json"
+    },
+    "documentation": {
+      "href": "...",
+      "type": "text/html"
+    },
+    "next": null,
+    "previous": null
+  }
+}

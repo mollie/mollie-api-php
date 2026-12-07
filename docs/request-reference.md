@@ -210,6 +210,14 @@ For detailed parameter information, use your IDE's autocomplete features, or ref
 - **GetBillingConfigurationRequest** - Retrieve a client's billing configuration
 - **UpdateBillingConfigurationRequest** - Update a client's billing configuration
 
+## Business Accounts
+
+- **CreateBusinessAccountRequest** - Create a business account
+- **ListBusinessAccountsRequest** - List business accounts
+- **GetBusinessAccountRequest** - Retrieve a business account
+- **ListBusinessAccountTransactionsRequest** - List the transactions of a business account
+- **GetBusinessAccountTransactionRequest** - Retrieve a transaction of a business account
+
 ## See Also
 
 - [Requests Documentation](requests.md) - General information about using requests

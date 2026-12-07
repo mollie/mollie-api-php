@@ -4,8 +4,10 @@ namespace Tests\Webhooks;
 
 use Mollie\Api\Fake\MockMollieClient;
 use Mollie\Api\Fake\MockResponse;
+use Mollie\Api\Resources\BusinessAccount;
 use Mollie\Api\Resources\Dispute;
 use Mollie\Api\Resources\File;
+use Mollie\Api\Webhooks\Events\BusinessAccountCreated;
 use Mollie\Api\Webhooks\Events\DisputeCreated;
 use Mollie\Api\Webhooks\Events\DisputeResolved;
 use Mollie\Api\Webhooks\Events\DisputeUpdated;
@@ -30,6 +32,7 @@ class WebhookEntityHydrationTest extends TestCase
             'FileAccepted' => [FileAccepted::class, 'file', File::class],
             'FileRejected' => [FileRejected::class, 'file', File::class],
             'FileFailed' => [FileFailed::class, 'file', File::class],
+            'BusinessAccountCreated' => [BusinessAccountCreated::class, 'business-account', BusinessAccount::class],
         ];
     }
 
