@@ -184,6 +184,8 @@ class ResourceRegistry
             TaxScheme::class => 'tax-schemes',
             Terminal::class => 'terminals',
             TerminalPairingCode::class => 'terminal-pairing-codes',
+            UnmatchedCreditTransfer::class => 'unmatched-credit-transfers',
+            UnmatchedCreditTransferAction::class => 'unmatched-credit-transfer-actions',
             Webhook::class => 'webhooks',
             WebhookEvent::class => 'webhook-events',
         ];

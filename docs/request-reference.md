@@ -231,6 +231,13 @@ For detailed parameter information, use your IDE's autocomplete features, or ref
 - **GetBusinessAccountDraftTransferRequest** - Retrieve a draft transfer
 - **CancelBusinessAccountDraftTransferRequest** - Cancel a draft transfer
 
+## Unmatched Credit Transfers
+
+- **ListUnmatchedCreditTransfersRequest** - List unmatched credit transfers
+- **GetUnmatchedCreditTransferRequest** - Retrieve an unmatched credit transfer
+- **MatchUnmatchedCreditTransferRequest** - Match an unmatched credit transfer to payments
+- **ReturnUnmatchedCreditTransferRequest** - Return an unmatched credit transfer to its sender
+
 ## See Also
 
 - [Requests Documentation](requests.md) - General information about using requests
