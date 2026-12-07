@@ -54,6 +54,7 @@ use Mollie\Api\EndpointCollection\SubscriptionPaymentEndpointCollection;
 use Mollie\Api\EndpointCollection\TaxSchemeEndpointCollection;
 use Mollie\Api\EndpointCollection\TerminalEndpointCollection;
 use Mollie\Api\EndpointCollection\TerminalPairingCodeEndpointCollection;
+use Mollie\Api\EndpointCollection\UnmatchedCreditTransferEndpointCollection;
 use Mollie\Api\EndpointCollection\WalletEndpointCollection;
 use Mollie\Api\EndpointCollection\WebhookEndpointCollection;
 use Mollie\Api\EndpointCollection\WebhookEventEndpointCollection;
@@ -130,6 +131,7 @@ trait HasEndpoints
             'businessAccountTransfers' => BusinessAccountTransferEndpointCollection::class,
             'payeeVerifications' => PayeeVerificationEndpointCollection::class,
             'businessAccountDraftTransfers' => BusinessAccountDraftTransferEndpointCollection::class,
+            'unmatchedCreditTransfers' => UnmatchedCreditTransferEndpointCollection::class,
         ];
 
         foreach ($endpointClasses as $name => $class) {

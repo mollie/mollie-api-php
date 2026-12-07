@@ -9,6 +9,8 @@ use Mollie\Api\Resources\BusinessAccountDraftTransfer;
 use Mollie\Api\Resources\BusinessAccountTransfer;
 use Mollie\Api\Resources\Dispute;
 use Mollie\Api\Resources\File;
+use Mollie\Api\Resources\UnmatchedCreditTransfer;
+use Mollie\Api\Resources\UnmatchedCreditTransferAction;
 use Mollie\Api\Webhooks\Events\BusinessAccountCreated;
 use Mollie\Api\Webhooks\Events\BusinessAccountDraftTransferApproved;
 use Mollie\Api\Webhooks\Events\BusinessAccountDraftTransferCreated;
@@ -26,6 +28,14 @@ use Mollie\Api\Webhooks\Events\DisputeUpdated;
 use Mollie\Api\Webhooks\Events\FileAccepted;
 use Mollie\Api\Webhooks\Events\FileFailed;
 use Mollie\Api\Webhooks\Events\FileRejected;
+use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferExpired;
+use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferMatchCompleted;
+use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferMatched;
+use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferMatchFailed;
+use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferReceived;
+use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferReturnCompleted;
+use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferReturned;
+use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferReturnFailed;
 use Mollie\Api\Webhooks\WebhookEventMapper;
 use PHPUnit\Framework\TestCase;
 
@@ -55,6 +65,14 @@ class WebhookEntityHydrationTest extends TestCase
             'BusinessAccountDraftTransferCreated' => [BusinessAccountDraftTransferCreated::class, 'business-account-draft-transfer', BusinessAccountDraftTransfer::class],
             'BusinessAccountDraftTransferApproved' => [BusinessAccountDraftTransferApproved::class, 'business-account-draft-transfer', BusinessAccountDraftTransfer::class],
             'BusinessAccountDraftTransferDeclined' => [BusinessAccountDraftTransferDeclined::class, 'business-account-draft-transfer', BusinessAccountDraftTransfer::class],
+            'UnmatchedCreditTransferReceived' => [UnmatchedCreditTransferReceived::class, 'unmatched-credit-transfer', UnmatchedCreditTransfer::class],
+            'UnmatchedCreditTransferMatched' => [UnmatchedCreditTransferMatched::class, 'unmatched-credit-transfer', UnmatchedCreditTransfer::class],
+            'UnmatchedCreditTransferReturned' => [UnmatchedCreditTransferReturned::class, 'unmatched-credit-transfer', UnmatchedCreditTransfer::class],
+            'UnmatchedCreditTransferExpired' => [UnmatchedCreditTransferExpired::class, 'unmatched-credit-transfer', UnmatchedCreditTransfer::class],
+            'UnmatchedCreditTransferMatchCompleted' => [UnmatchedCreditTransferMatchCompleted::class, 'unmatched-credit-transfer-action', UnmatchedCreditTransferAction::class],
+            'UnmatchedCreditTransferMatchFailed' => [UnmatchedCreditTransferMatchFailed::class, 'unmatched-credit-transfer-action', UnmatchedCreditTransferAction::class],
+            'UnmatchedCreditTransferReturnCompleted' => [UnmatchedCreditTransferReturnCompleted::class, 'unmatched-credit-transfer-action', UnmatchedCreditTransferAction::class],
+            'UnmatchedCreditTransferReturnFailed' => [UnmatchedCreditTransferReturnFailed::class, 'unmatched-credit-transfer-action', UnmatchedCreditTransferAction::class],
         ];
     }
 

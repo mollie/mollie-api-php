@@ -59,6 +59,7 @@ use Mollie\Api\EndpointCollection\SubscriptionPaymentEndpointCollection;
 use Mollie\Api\EndpointCollection\TaxSchemeEndpointCollection;
 use Mollie\Api\EndpointCollection\TerminalEndpointCollection;
 use Mollie\Api\EndpointCollection\TerminalPairingCodeEndpointCollection;
+use Mollie\Api\EndpointCollection\UnmatchedCreditTransferEndpointCollection;
 use Mollie\Api\EndpointCollection\WalletEndpointCollection;
 use Mollie\Api\EndpointCollection\WebhookEndpointCollection;
 use Mollie\Api\EndpointCollection\WebhookEventEndpointCollection;
@@ -140,6 +141,7 @@ use Mollie\Api\Utils\Url;
  * @property BusinessAccountTransferEndpointCollection $businessAccountTransfers
  * @property PayeeVerificationEndpointCollection $payeeVerifications
  * @property BusinessAccountDraftTransferEndpointCollection $businessAccountDraftTransfers
+ * @property UnmatchedCreditTransferEndpointCollection $unmatchedCreditTransfers
  * @property HttpAdapterContract $httpClient
  */
 class MollieApiClient implements Connector, DefinesTrustedOrigins
