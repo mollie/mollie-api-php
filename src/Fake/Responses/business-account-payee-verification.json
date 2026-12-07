@@ -1,0 +1,13 @@
+{
+  "resource": "business-account-payee-verification",
+  "mode": "live",
+  "creditorBankAccount": {
+    "accountHolderName": "Jan Jansen",
+    "format": "iban",
+    "accountNumber": "NL02ABNA0123456789"
+  },
+  "verificationResult": {
+    "outcome": "match"
+  },
+  "createdAt": "2025-01-01T12:00:00+00:00"
+}

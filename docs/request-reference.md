@@ -218,6 +218,12 @@ For detailed parameter information, use your IDE's autocomplete features, or ref
 - **ListBusinessAccountTransactionsRequest** - List the transactions of a business account
 - **GetBusinessAccountTransactionRequest** - Retrieve a transaction of a business account
 
+## Business Account Transfers
+
+- **CreateBusinessAccountTransferRequest** - Create a transfer from a business account
+- **GetBusinessAccountTransferRequest** - Retrieve a business account transfer
+- **VerifyPayeeRequest** - Verify a payee before transferring money to them
+
 ## See Also
 
 - [Requests Documentation](requests.md) - General information about using requests
