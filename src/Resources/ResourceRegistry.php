@@ -130,6 +130,7 @@ class ResourceRegistry
             BalanceTransaction::class => 'balance-transactions',
             BillingConfiguration::class => 'billing-configurations',
             BusinessAccount::class => 'business-accounts',
+            BusinessAccountDraftTransfer::class => 'business-account-draft-transfers',
             BusinessAccountPayeeVerification::class => 'business-account-payee-verifications',
             BusinessAccountTransaction::class => 'business-account-transactions',
             BusinessAccountTransfer::class => 'business-account-transfers',

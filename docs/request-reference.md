@@ -224,6 +224,13 @@ For detailed parameter information, use your IDE's autocomplete features, or ref
 - **GetBusinessAccountTransferRequest** - Retrieve a business account transfer
 - **VerifyPayeeRequest** - Verify a payee before transferring money to them
 
+## Business Account Draft Transfers
+
+- **CreateBusinessAccountDraftTransferRequest** - Create a draft transfer
+- **ListBusinessAccountDraftTransfersRequest** - List draft transfers
+- **GetBusinessAccountDraftTransferRequest** - Retrieve a draft transfer
+- **CancelBusinessAccountDraftTransferRequest** - Cancel a draft transfer
+
 ## See Also
 
 - [Requests Documentation](requests.md) - General information about using requests

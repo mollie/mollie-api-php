@@ -5,10 +5,14 @@ namespace Tests\Webhooks;
 use Mollie\Api\Fake\MockMollieClient;
 use Mollie\Api\Fake\MockResponse;
 use Mollie\Api\Resources\BusinessAccount;
+use Mollie\Api\Resources\BusinessAccountDraftTransfer;
 use Mollie\Api\Resources\BusinessAccountTransfer;
 use Mollie\Api\Resources\Dispute;
 use Mollie\Api\Resources\File;
 use Mollie\Api\Webhooks\Events\BusinessAccountCreated;
+use Mollie\Api\Webhooks\Events\BusinessAccountDraftTransferApproved;
+use Mollie\Api\Webhooks\Events\BusinessAccountDraftTransferCreated;
+use Mollie\Api\Webhooks\Events\BusinessAccountDraftTransferDeclined;
 use Mollie\Api\Webhooks\Events\BusinessAccountTransferBlocked;
 use Mollie\Api\Webhooks\Events\BusinessAccountTransferFailed;
 use Mollie\Api\Webhooks\Events\BusinessAccountTransferInitiated;
@@ -48,6 +52,9 @@ class WebhookEntityHydrationTest extends TestCase
             'BusinessAccountTransferFailed' => [BusinessAccountTransferFailed::class, 'business-account-transfer', BusinessAccountTransfer::class],
             'BusinessAccountTransferBlocked' => [BusinessAccountTransferBlocked::class, 'business-account-transfer', BusinessAccountTransfer::class],
             'BusinessAccountTransferReturned' => [BusinessAccountTransferReturned::class, 'business-account-transfer', BusinessAccountTransfer::class],
+            'BusinessAccountDraftTransferCreated' => [BusinessAccountDraftTransferCreated::class, 'business-account-draft-transfer', BusinessAccountDraftTransfer::class],
+            'BusinessAccountDraftTransferApproved' => [BusinessAccountDraftTransferApproved::class, 'business-account-draft-transfer', BusinessAccountDraftTransfer::class],
+            'BusinessAccountDraftTransferDeclined' => [BusinessAccountDraftTransferDeclined::class, 'business-account-draft-transfer', BusinessAccountDraftTransfer::class],
         ];
     }
 
