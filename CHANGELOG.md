@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reports API (private beta): `$client->reports` requests a report and retrieves it, with `CreateReportRequest`, `GetReportRequest`, the `Report` resource and `ReportStatus`. Creating a report returns no body (202 Accepted). Embedded entities of `report.*` webhook events hydrate to `Report`.
 - `OnboardingEndpointCollection::submit()` and `SubmitOnboardingDataRequest` for `POST /onboarding/me`, which submits organization and profile data for onboarding.
 
+### Changed
+
+- **`asResource()` on some webhook events now returns a typed resource instead of `AnyResource`.** The embedded entities of `dispute.created`, `dispute.updated`, `dispute.resolved`, `file.accepted`, `file.rejected`, `file.failed`, `business-account.created`, `business-account-transfer.*`, `business-account-draft-transfer.*`, `unmatched-credit-transfer.*` (including the `match.*` and `return.*` action events) and `report.completed` / `report.failed` hydrate to `Dispute`, `File`, `BusinessAccount`, `BusinessAccountTransfer`, `BusinessAccountDraftTransfer`, `UnmatchedCreditTransfer`, `UnmatchedCreditTransferAction` and `Report`. These resources have no `toArray()` method, which `AnyResource` had, so `$event->asResource($client)->toArray()` now fails for these events. Read the typed properties instead, or call `$event->entityData()` for the raw embedded array.
+
 ## [v3.17.0](https://github.com/mollie/mollie-api-php/compare/v3.16.1...v3.17.0) - 2026-11-23
 
 Backports the Mollie API additions in [#951](https://github.com/mollie/mollie-api-php/pull/951).
