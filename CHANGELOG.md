@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Opt-in Ed25519 request signing: `MollieApiClient::setRequestSigningKey()` adds the `X-Client-Signature` and `X-Client-Signed-At` headers to every live-mode request. Requires `ext-sodium`. See `docs/request-signing.md`.
+- Disputes API (private beta): `$client->disputes`, `$client->paymentDisputes` and `$client->disputeDefenses` list and retrieve disputes, submit defenses and accept the loss, with matching request classes, `Dispute` and `DisputeDefense` resources and `DisputeStatus` / `DisputeDefenseStatus`. Embedded entities of `dispute.*` webhook events hydrate to `Dispute`.
 
 ## [v3.17.0](https://github.com/mollie/mollie-api-php/compare/v3.16.1...v3.17.0) - 2026-11-23
 

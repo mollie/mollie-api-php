@@ -17,6 +17,8 @@ use Mollie\Api\EndpointCollection\ClientLinkEndpointCollection;
 use Mollie\Api\EndpointCollection\ConnectBalanceTransferEndpointCollection;
 use Mollie\Api\EndpointCollection\CustomerEndpointCollection;
 use Mollie\Api\EndpointCollection\CustomerPaymentsEndpointCollection;
+use Mollie\Api\EndpointCollection\DisputeDefenseEndpointCollection;
+use Mollie\Api\EndpointCollection\DisputeEndpointCollection;
 use Mollie\Api\EndpointCollection\InvoiceEndpointCollection;
 use Mollie\Api\EndpointCollection\MandateEndpointCollection;
 use Mollie\Api\EndpointCollection\MethodEndpointCollection;
@@ -26,6 +28,7 @@ use Mollie\Api\EndpointCollection\OrganizationEndpointCollection;
 use Mollie\Api\EndpointCollection\OrganizationPartnerEndpointCollection;
 use Mollie\Api\EndpointCollection\PaymentCaptureEndpointCollection;
 use Mollie\Api\EndpointCollection\PaymentChargebackEndpointCollection;
+use Mollie\Api\EndpointCollection\PaymentDisputeEndpointCollection;
 use Mollie\Api\EndpointCollection\PaymentEndpointCollection;
 use Mollie\Api\EndpointCollection\PaymentLinkEndpointCollection;
 use Mollie\Api\EndpointCollection\PaymentLinkPaymentEndpointCollection;
@@ -116,6 +119,9 @@ use Mollie\Api\Utils\Url;
  * @property WalletEndpointCollection $wallets
  * @property WebhookEndpointCollection $webhooks
  * @property WebhookEventEndpointCollection $webhookEvents
+ * @property DisputeEndpointCollection $disputes
+ * @property PaymentDisputeEndpointCollection $paymentDisputes
+ * @property DisputeDefenseEndpointCollection $disputeDefenses
  * @property HttpAdapterContract $httpClient
  */
 class MollieApiClient implements Connector, DefinesTrustedOrigins
