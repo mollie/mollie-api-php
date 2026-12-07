@@ -5,9 +5,13 @@ namespace Tests\Webhooks;
 use Mollie\Api\Fake\MockMollieClient;
 use Mollie\Api\Fake\MockResponse;
 use Mollie\Api\Resources\Dispute;
+use Mollie\Api\Resources\File;
 use Mollie\Api\Webhooks\Events\DisputeCreated;
 use Mollie\Api\Webhooks\Events\DisputeResolved;
 use Mollie\Api\Webhooks\Events\DisputeUpdated;
+use Mollie\Api\Webhooks\Events\FileAccepted;
+use Mollie\Api\Webhooks\Events\FileFailed;
+use Mollie\Api\Webhooks\Events\FileRejected;
 use Mollie\Api\Webhooks\WebhookEventMapper;
 use PHPUnit\Framework\TestCase;
 
@@ -23,6 +27,9 @@ class WebhookEntityHydrationTest extends TestCase
             'DisputeCreated' => [DisputeCreated::class, 'dispute', Dispute::class],
             'DisputeResolved' => [DisputeResolved::class, 'dispute', Dispute::class],
             'DisputeUpdated' => [DisputeUpdated::class, 'dispute', Dispute::class],
+            'FileAccepted' => [FileAccepted::class, 'file', File::class],
+            'FileRejected' => [FileRejected::class, 'file', File::class],
+            'FileFailed' => [FileFailed::class, 'file', File::class],
         ];
     }
 

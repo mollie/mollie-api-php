@@ -1,0 +1,41 @@
+{
+  "count": 1,
+  "_embedded": {
+    "files": [
+      {
+        "resource": "file",
+        "id": "file_1A2B3C4D5E",
+        "mode": "live",
+        "createdAt": "2024-02-12T11:58:35.0Z",
+        "expiresAt": "2024-02-12T12:13:35.0Z",
+        "filename": "shipping-receipt.pdf",
+        "sizeInBytes": 8429,
+        "purpose": "dispute-evidence",
+        "profileId": "pfl_5B8cwPMGnU",
+        "status": "accepted",
+        "_links": {
+          "self": {
+            "href": "https://api.mollie.com/v2/files/file_1A2B3C4D5E",
+            "type": "application/hal+json"
+          },
+          "documentation": {
+            "href": "https://docs.mollie.com/reference/v2/files-api/get-file",
+            "type": "text/html"
+          }
+        }
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "https://api.mollie.com/v2/files",
+      "type": "application/hal+json"
+    },
+    "previous": null,
+    "next": null,
+    "documentation": {
+      "href": "https://docs.mollie.com/reference/v2/files-api/list-files",
+      "type": "text/html"
+    }
+  }
+}

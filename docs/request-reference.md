@@ -189,6 +189,12 @@ For detailed parameter information, use your IDE's autocomplete features, or ref
 - **CreateDisputeDefenseRequest** - Submit a defense for a dispute
 - **GetDisputeDefenseRequest** - Retrieve a dispute defense
 
+## Files
+
+- **ListFilesRequest** - List uploaded files
+- **GetFileRequest** - Retrieve an uploaded file
+- **UploadFileRequest** - Upload a file, such as dispute evidence, as multipart/form-data
+
 ## See Also
 
 - [Requests Documentation](requests.md) - General information about using requests

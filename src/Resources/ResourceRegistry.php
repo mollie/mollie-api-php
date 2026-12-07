@@ -137,6 +137,7 @@ class ResourceRegistry
             Customer::class => 'customers',
             Dispute::class => 'disputes',
             DisputeDefense::class => 'dispute-defenses',
+            File::class => 'files',
             Invoice::class => 'invoices',
             Issuer::class => 'issuers',
             Mandate::class => 'mandates',

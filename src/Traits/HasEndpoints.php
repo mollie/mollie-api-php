@@ -14,6 +14,7 @@ use Mollie\Api\EndpointCollection\CustomerEndpointCollection;
 use Mollie\Api\EndpointCollection\CustomerPaymentsEndpointCollection;
 use Mollie\Api\EndpointCollection\DisputeDefenseEndpointCollection;
 use Mollie\Api\EndpointCollection\DisputeEndpointCollection;
+use Mollie\Api\EndpointCollection\FileEndpointCollection;
 use Mollie\Api\EndpointCollection\InvoiceEndpointCollection;
 use Mollie\Api\EndpointCollection\MandateEndpointCollection;
 use Mollie\Api\EndpointCollection\MethodEndpointCollection;
@@ -112,6 +113,7 @@ trait HasEndpoints
             'disputes' => DisputeEndpointCollection::class,
             'paymentDisputes' => PaymentDisputeEndpointCollection::class,
             'disputeDefenses' => DisputeDefenseEndpointCollection::class,
+            'files' => FileEndpointCollection::class,
         ];
 
         foreach ($endpointClasses as $name => $class) {

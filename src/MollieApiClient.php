@@ -19,6 +19,7 @@ use Mollie\Api\EndpointCollection\CustomerEndpointCollection;
 use Mollie\Api\EndpointCollection\CustomerPaymentsEndpointCollection;
 use Mollie\Api\EndpointCollection\DisputeDefenseEndpointCollection;
 use Mollie\Api\EndpointCollection\DisputeEndpointCollection;
+use Mollie\Api\EndpointCollection\FileEndpointCollection;
 use Mollie\Api\EndpointCollection\InvoiceEndpointCollection;
 use Mollie\Api\EndpointCollection\MandateEndpointCollection;
 use Mollie\Api\EndpointCollection\MethodEndpointCollection;
@@ -122,6 +123,7 @@ use Mollie\Api\Utils\Url;
  * @property DisputeEndpointCollection $disputes
  * @property PaymentDisputeEndpointCollection $paymentDisputes
  * @property DisputeDefenseEndpointCollection $disputeDefenses
+ * @property FileEndpointCollection $files
  * @property HttpAdapterContract $httpClient
  */
 class MollieApiClient implements Connector, DefinesTrustedOrigins
