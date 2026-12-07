@@ -7,9 +7,17 @@ namespace Tests\Webhooks;
 use Mollie\Api\Fake\MockMollieClient;
 use Mollie\Api\Fake\MockResponse;
 use Mollie\Api\Resources\BusinessAccount;
+use Mollie\Api\Resources\BusinessAccountTransfer;
 use Mollie\Api\Resources\Dispute;
 use Mollie\Api\Resources\File;
 use Mollie\Api\Webhooks\Events\BusinessAccountCreated;
+use Mollie\Api\Webhooks\Events\BusinessAccountTransferBlocked;
+use Mollie\Api\Webhooks\Events\BusinessAccountTransferFailed;
+use Mollie\Api\Webhooks\Events\BusinessAccountTransferInitiated;
+use Mollie\Api\Webhooks\Events\BusinessAccountTransferPendingReview;
+use Mollie\Api\Webhooks\Events\BusinessAccountTransferProcessed;
+use Mollie\Api\Webhooks\Events\BusinessAccountTransferRequested;
+use Mollie\Api\Webhooks\Events\BusinessAccountTransferReturned;
 use Mollie\Api\Webhooks\Events\DisputeCreated;
 use Mollie\Api\Webhooks\Events\DisputeResolved;
 use Mollie\Api\Webhooks\Events\DisputeUpdated;
@@ -37,6 +45,13 @@ class WebhookEntityHydrationTest extends TestCase
             'FileRejected' => [FileRejected::class, 'file', File::class],
             'FileFailed' => [FileFailed::class, 'file', File::class],
             'BusinessAccountCreated' => [BusinessAccountCreated::class, 'business-account', BusinessAccount::class],
+            'BusinessAccountTransferRequested' => [BusinessAccountTransferRequested::class, 'business-account-transfer', BusinessAccountTransfer::class],
+            'BusinessAccountTransferInitiated' => [BusinessAccountTransferInitiated::class, 'business-account-transfer', BusinessAccountTransfer::class],
+            'BusinessAccountTransferPendingReview' => [BusinessAccountTransferPendingReview::class, 'business-account-transfer', BusinessAccountTransfer::class],
+            'BusinessAccountTransferProcessed' => [BusinessAccountTransferProcessed::class, 'business-account-transfer', BusinessAccountTransfer::class],
+            'BusinessAccountTransferFailed' => [BusinessAccountTransferFailed::class, 'business-account-transfer', BusinessAccountTransfer::class],
+            'BusinessAccountTransferBlocked' => [BusinessAccountTransferBlocked::class, 'business-account-transfer', BusinessAccountTransfer::class],
+            'BusinessAccountTransferReturned' => [BusinessAccountTransferReturned::class, 'business-account-transfer', BusinessAccountTransfer::class],
         ];
     }
 

@@ -15,6 +15,7 @@ use Mollie\Api\EndpointCollection\BalanceTransactionEndpointCollection;
 use Mollie\Api\EndpointCollection\BillingConfigurationEndpointCollection;
 use Mollie\Api\EndpointCollection\BusinessAccountEndpointCollection;
 use Mollie\Api\EndpointCollection\BusinessAccountTransactionEndpointCollection;
+use Mollie\Api\EndpointCollection\BusinessAccountTransferEndpointCollection;
 use Mollie\Api\EndpointCollection\CapabilityEndpointCollection;
 use Mollie\Api\EndpointCollection\ChargebackEndpointCollection;
 use Mollie\Api\EndpointCollection\ClientEndpointCollection;
@@ -33,6 +34,7 @@ use Mollie\Api\EndpointCollection\MethodIssuerEndpointCollection;
 use Mollie\Api\EndpointCollection\OnboardingEndpointCollection;
 use Mollie\Api\EndpointCollection\OrganizationEndpointCollection;
 use Mollie\Api\EndpointCollection\OrganizationPartnerEndpointCollection;
+use Mollie\Api\EndpointCollection\PayeeVerificationEndpointCollection;
 use Mollie\Api\EndpointCollection\PaymentCaptureEndpointCollection;
 use Mollie\Api\EndpointCollection\PaymentChargebackEndpointCollection;
 use Mollie\Api\EndpointCollection\PaymentDisputeEndpointCollection;
@@ -136,6 +138,8 @@ use Mollie\Api\Utils\Url;
  * @property BillingConfigurationEndpointCollection $billingConfigurations
  * @property BusinessAccountEndpointCollection $businessAccounts
  * @property BusinessAccountTransactionEndpointCollection $businessAccountTransactions
+ * @property BusinessAccountTransferEndpointCollection $businessAccountTransfers
+ * @property PayeeVerificationEndpointCollection $payeeVerifications
  * @property HttpAdapterContract $httpClient
  */
 class MollieApiClient implements Connector, DefinesTrustedOrigins
