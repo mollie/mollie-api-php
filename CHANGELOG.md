@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Disputes API (private beta): `$client->disputes`, `$client->paymentDisputes` and `$client->disputeDefenses` list and retrieve disputes, submit defenses and accept the loss, with matching request classes, `Dispute` and `DisputeDefense` resources and `DisputeStatus` / `DisputeDefenseStatus`. Embedded entities of `dispute.*` webhook events hydrate to `Dispute`.
 - Files API (private beta): `$client->files` uploads dispute evidence as `multipart/form-data` and lists and retrieves files, with `UploadFileRequest`, `ListFilesRequest`, `GetFileRequest`, the `File` resource, `FileStatus` and the `FileUpload` value object. Embedded entities of `file.*` webhook events hydrate to `File`.
 - Connect billing (beta): `$client->invoiceTemplates`, `$client->taxSchemes` and `$client->billingConfigurations` manage invoice templates, tax schemes and a client's billing configuration, with matching request classes and the `InvoiceTemplate`, `TaxScheme` and `BillingConfiguration` resources.
+- Accounts API: `$client->businessAccounts` creates, lists and retrieves business accounts and `$client->businessAccountTransactions` lists and retrieves their transactions, with matching request classes, the `BusinessAccount` and `BusinessAccountTransaction` resources and `BusinessAccountStatus`. Embedded entities of `business-account.created` webhook events hydrate to `BusinessAccount`.
 
 ### Fixed
 

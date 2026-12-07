@@ -1,0 +1,25 @@
+{
+  "resource": "business-account-transaction",
+  "id": "{{ RESOURCE_ID }}",
+  "businessAccountId": "ba_nopqrstuvwxyz23456789A",
+  "mode": "live",
+  "creditDebitIndicator": "debit",
+  "type": "bank-transfer",
+  "amount": {
+    "currency": "EUR",
+    "value": "100.00"
+  },
+  "description": "Payment for services",
+  "counterparty": {
+    "identifier": "NL02ABNA0123456789",
+    "name": "Beneficiary Name"
+  },
+  "afterBalance": {
+    "total": {
+      "currency": "EUR",
+      "value": "4900.00"
+    }
+  },
+  "processedAt": "2025-02-26T08:00:00+00:00",
+  "createdAt": "2025-02-26T08:15:00+00:00"
+}

@@ -13,6 +13,8 @@ use Mollie\Api\EndpointCollection\BalanceEndpointCollection;
 use Mollie\Api\EndpointCollection\BalanceReportEndpointCollection;
 use Mollie\Api\EndpointCollection\BalanceTransactionEndpointCollection;
 use Mollie\Api\EndpointCollection\BillingConfigurationEndpointCollection;
+use Mollie\Api\EndpointCollection\BusinessAccountEndpointCollection;
+use Mollie\Api\EndpointCollection\BusinessAccountTransactionEndpointCollection;
 use Mollie\Api\EndpointCollection\CapabilityEndpointCollection;
 use Mollie\Api\EndpointCollection\ChargebackEndpointCollection;
 use Mollie\Api\EndpointCollection\ClientEndpointCollection;
@@ -132,6 +134,8 @@ use Mollie\Api\Utils\Url;
  * @property InvoiceTemplateEndpointCollection $invoiceTemplates
  * @property TaxSchemeEndpointCollection $taxSchemes
  * @property BillingConfigurationEndpointCollection $billingConfigurations
+ * @property BusinessAccountEndpointCollection $businessAccounts
+ * @property BusinessAccountTransactionEndpointCollection $businessAccountTransactions
  * @property HttpAdapterContract $httpClient
  */
 class MollieApiClient implements Connector, DefinesTrustedOrigins

@@ -1,0 +1,57 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Mollie\Api\Http\Requests;
+
+use Mollie\Api\Contracts\IsIteratable;
+use Mollie\Api\Contracts\SupportsTestmodeInQuery;
+use Mollie\Api\Resources\BusinessAccountTransactionCollection;
+use Mollie\Api\Traits\IsIteratableRequest;
+
+/**
+ * List the transactions of a business account.
+ *
+ * @see https://docs.mollie.com/reference/list-business-account-transactions
+ *
+ * @extends PaginatedRequest<\Mollie\Api\Resources\BusinessAccountTransactionCollection>
+ */
+class ListBusinessAccountTransactionsRequest extends PaginatedRequest implements IsIteratable, SupportsTestmodeInQuery
+{
+    use IsIteratableRequest;
+
+    /**
+     * The resource class the request should be casted to.
+     */
+    protected ?string $hydratableResource = BusinessAccountTransactionCollection::class;
+
+    public function __construct(
+        private string $businessAccountId,
+        ?string $from = null,
+        ?int $limit = null,
+        private ?string $creditDebitIndicator = null,
+        private ?string $processedAfter = null,
+        private ?string $processedBefore = null,
+        private ?string $sort = null,
+    ) {
+        parent::__construct($from, $limit);
+    }
+
+    protected function defaultQuery(): array
+    {
+        return array_merge(parent::defaultQuery(), [
+            'creditDebitIndicator' => $this->creditDebitIndicator,
+            'processedAfter' => $this->processedAfter,
+            'processedBefore' => $this->processedBefore,
+            'sort' => $this->sort,
+        ]);
+    }
+
+    /**
+     * The resource path.
+     */
+    public function resolveResourcePath(): string
+    {
+        return "business-accounts/accounts/{$this->businessAccountId}/transactions";
+    }
+}

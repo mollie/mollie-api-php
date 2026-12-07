@@ -146,6 +146,8 @@ class ResourceRegistry
             BalanceReport::class => 'balance-reports',
             BalanceTransaction::class => 'balance-transactions',
             BillingConfiguration::class => 'billing-configurations',
+            BusinessAccount::class => 'business-accounts',
+            BusinessAccountTransaction::class => 'business-account-transactions',
             Capability::class => 'capabilities',
             Capture::class => 'captures',
             Chargeback::class => 'chargebacks',
