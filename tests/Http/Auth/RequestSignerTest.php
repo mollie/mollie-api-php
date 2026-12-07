@@ -102,7 +102,7 @@ class RequestSignerTest extends TestCase
     }
 
     #[Test]
-    public function test_mode_requests_are_not_signed(): void
+    public function test_mode_requests_are_signed_too(): void
     {
         $client = new MockMollieClient([
             DynamicGetRequest::class => MockResponse::ok('balance'),
@@ -111,8 +111,19 @@ class RequestSignerTest extends TestCase
 
         $client->send((new DynamicGetRequest('balances/bal_123'))->test(true));
 
-        $client->assertSent(fn (PendingRequest $pendingRequest) => ! $pendingRequest->headers()->has('X-Client-Signature')
-            && ! $pendingRequest->headers()->has('X-Client-Signed-At'));
+        $client->assertSent(function (PendingRequest $pendingRequest) {
+            $psr = $pendingRequest->createPsrRequest();
+
+            $this->assertSame('testmode=true', $psr->getUri()->getQuery());
+            $this->assertSame(self::SIGNED_AT, $psr->getHeaderLine('X-Client-Signed-At'));
+            $this->assertTrue(sodium_crypto_sign_verify_detached(
+                base64_decode($psr->getHeaderLine('X-Client-Signature')),
+                "get\n/v2/balances/bal_123\ntestmode=true\n".self::SIGNED_AT."\n\n".hash('sha256', ''),
+                hex2bin(self::PUBLIC_KEY_HEX)
+            ));
+
+            return true;
+        });
     }
 
     #[Test]

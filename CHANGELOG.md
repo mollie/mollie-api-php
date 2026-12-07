@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Opt-in Ed25519 request signing: `MollieApiClient::setRequestSigningKey()` adds the `X-Client-Signature` and `X-Client-Signed-At` headers to every live-mode request. Requires `ext-sodium`. See `docs/request-signing.md`.
+- Opt-in Ed25519 request signing: `MollieApiClient::setRequestSigningKey()` adds the `X-Client-Signature` and `X-Client-Signed-At` headers to every request. Requires `ext-sodium`. See `docs/request-signing.md`.
 - Disputes API (private beta): `$client->disputes`, `$client->paymentDisputes` and `$client->disputeDefenses` list and retrieve disputes, submit defenses and accept the loss, with matching request classes, `Dispute` and `DisputeDefense` resources and `DisputeStatus` / `DisputeDefenseStatus`. Embedded entities of `dispute.*` webhook events hydrate to `Dispute`.
 - Files API (private beta): `$client->files` uploads dispute evidence as `multipart/form-data` and lists and retrieves files, with `UploadFileRequest`, `ListFilesRequest`, `GetFileRequest`, the `File` resource, `FileStatus` and the `FileUpload` value object. Embedded entities of `file.*` webhook events hydrate to `File`.
 - Connect billing (beta): `$client->invoiceTemplates`, `$client->taxSchemes` and `$client->billingConfigurations` manage invoice templates, tax schemes and a client's billing configuration, with matching request classes and the `InvoiceTemplate`, `TaxScheme` and `BillingConfiguration` resources.
