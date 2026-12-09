@@ -22,13 +22,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **`asResource()` on some webhook events now returns a typed resource instead of `AnyResource`.** The embedded entities of `dispute.created`, `dispute.updated`, `dispute.resolved`, `file.accepted`, `file.rejected`, `file.failed`, `business-account.created`, `business-account-transfer.*`, `business-account-draft-transfer.*`, `unmatched-credit-transfer.*` (including the `match.*` and `return.*` action events) and `report.completed` / `report.failed` hydrate to `Dispute`, `File`, `BusinessAccount`, `BusinessAccountTransfer`, `BusinessAccountDraftTransfer`, `UnmatchedCreditTransfer`, `UnmatchedCreditTransferAction` and `Report`. These resources have no `toArray()` method, which `AnyResource` had, so `$event->asResource($client)->toArray()` now fails for these events. Read the typed properties instead, or call `$event->entityData()` for the raw embedded array.
+- **`asResource()` on some webhook events now returns a typed resource instead of `AnyResource`.** The embedded entities of `dispute.created`, `dispute.updated`, `dispute.resolved`, `file.accepted`, `file.rejected`, `file.failed`, `business-account.created`, `business-account-transfer.*`, `business-account-draft-transfer.*`, `unmatched-credit-transfer.*` (including the `match.*` and `return.*` action events) and `report.completed` / `report.failed` hydrate to `Dispute`, `File`, `BusinessAccount`, `BusinessAccountTransfer`, `BusinessAccountDraftTransfer`, `UnmatchedCreditTransfer`, `UnmatchedCreditTransferAction` and `Report`. `toArray()` still works on these resources and returns the same array as before, but it is deprecated. `instanceof AnyResource` checks no longer match for these events.
 
 ### Fixed
 
 - `Payment::update()` now sends only the fields that changed since the payment was fetched, instead of resending unchanged values such as `method` and `locale`. Payments created by hand, without being fetched, still send every field. ([#959](https://github.com/mollie/mollie-api-php/issues/959))
 - `Customer::update()`, `Subscription::update()` and `Profile::update()` now also send only the fields that changed since the resource was fetched. ([#959](https://github.com/mollie/mollie-api-php/issues/959))
 - `Customer::update()` and `Subscription::update()` no longer throw a `TypeError` when the retrieved resource has metadata, and `Subscription::update()` no longer throws one for every retrieved subscription because of its `amount`.
+
+### Deprecated
+
+- `toArray()` on `Dispute`, `File`, `BusinessAccount`, `BusinessAccountTransfer`, `BusinessAccountDraftTransfer`, `UnmatchedCreditTransfer`, `UnmatchedCreditTransferAction` and `Report`. It only exists so webhook code written against `AnyResource` keeps working, and it is removed in the next major. Read the typed properties instead, or call `$event->entityData()` for the raw embedded array.
 
 ## [v3.17.0](https://github.com/mollie/mollie-api-php/compare/v3.16.1...v3.17.0) - 2026-11-23
 

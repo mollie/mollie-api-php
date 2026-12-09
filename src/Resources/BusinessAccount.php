@@ -2,6 +2,9 @@
 
 namespace Mollie\Api\Resources;
 
+use Mollie\Api\Contracts\Arrayable;
+use Mollie\Api\Contracts\RetainsRawAttributes;
+use Mollie\Api\Traits\HasAnyResourceToArray;
 use Mollie\Api\Traits\HasMode;
 use Mollie\Api\Types\BusinessAccountStatus;
 
@@ -12,8 +15,9 @@ use Mollie\Api\Types\BusinessAccountStatus;
  *
  * @property \Mollie\Api\MollieApiClient $connector
  */
-class BusinessAccount extends BaseResource
+class BusinessAccount extends BaseResource implements Arrayable, RetainsRawAttributes
 {
+    use HasAnyResourceToArray;
     use HasMode;
 
     /**

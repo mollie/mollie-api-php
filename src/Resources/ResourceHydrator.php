@@ -5,6 +5,7 @@ namespace Mollie\Api\Resources;
 use Mollie\Api\Contracts\Connector;
 use Mollie\Api\Contracts\EmbeddedResourcesContract;
 use Mollie\Api\Contracts\ResourceOrigin;
+use Mollie\Api\Contracts\RetainsRawAttributes;
 use Mollie\Api\Exceptions\EmbeddedResourcesNotParseableException;
 
 class ResourceHydrator
@@ -19,6 +20,10 @@ class ResourceHydrator
         // Convert object to array for consistent handling
         if (is_object($data)) {
             $data = (array) $data;
+        }
+
+        if ($resource instanceof RetainsRawAttributes) {
+            $resource->setRawAttributes($data);
         }
 
         if ($resource instanceof AnyResource) {

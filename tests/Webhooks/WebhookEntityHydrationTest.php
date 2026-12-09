@@ -2,14 +2,18 @@
 
 namespace Tests\Webhooks;
 
+use DateTimeImmutable;
+use Mollie\Api\Contracts\Arrayable;
 use Mollie\Api\Fake\MockMollieClient;
 use Mollie\Api\Fake\MockResponse;
+use Mollie\Api\Resources\AnyResource;
 use Mollie\Api\Resources\BusinessAccount;
 use Mollie\Api\Resources\BusinessAccountDraftTransfer;
 use Mollie\Api\Resources\BusinessAccountTransfer;
 use Mollie\Api\Resources\Dispute;
 use Mollie\Api\Resources\File;
 use Mollie\Api\Resources\Report;
+use Mollie\Api\Resources\ResourceFactory;
 use Mollie\Api\Resources\UnmatchedCreditTransfer;
 use Mollie\Api\Resources\UnmatchedCreditTransferAction;
 use Mollie\Api\Webhooks\Events\BusinessAccountCreated;
@@ -39,12 +43,15 @@ use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferReceived;
 use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferReturnCompleted;
 use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferReturned;
 use Mollie\Api\Webhooks\Events\UnmatchedCreditTransferReturnFailed;
+use Mollie\Api\Webhooks\SnapshotHydrator;
 use Mollie\Api\Webhooks\WebhookEventMapper;
+use Mollie\Api\Webhooks\WebhookSnapshotOrigin;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Webhook events of the API families added with their endpoints hydrate their
- * embedded entity to the matching resource instead of AnyResource.
+ * embedded entity to the matching resource instead of AnyResource, and keep
+ * AnyResource's toArray() so existing webhook code does not break.
  */
 class WebhookEntityHydrationTest extends TestCase
 {
@@ -102,5 +109,25 @@ class WebhookEntityHydrationTest extends TestCase
         $resource = $event->asResource(new MockMollieClient);
         $this->assertInstanceOf($resourceClass, $resource);
         $this->assertSame('entity_123', get_object_vars($resource)['id'] ?? null);
+        $this->assertInstanceOf(Arrayable::class, $resource);
+        $this->assertEquals(
+            $this->hydrateAsAnyResource($payload['_embedded']['entity'])->toArray(),
+            $resource->toArray(),
+            'toArray() must keep returning what AnyResource returned for this webhook entity.'
+        );
+    }
+
+    private function hydrateAsAnyResource(array $entity): AnyResource
+    {
+        $client = new MockMollieClient;
+
+        /** @var AnyResource $resource */
+        $resource = (new SnapshotHydrator)->hydrate(
+            ResourceFactory::create($client, AnyResource::class),
+            $entity,
+            new WebhookSnapshotOrigin($client, 'event_123', null, new DateTimeImmutable)
+        );
+
+        return $resource;
     }
 }
