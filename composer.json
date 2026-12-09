@@ -96,13 +96,5 @@
       "@php tools/generate-currency-trait.php",
       "git diff --exit-code src/Traits/HasCurrencyConvenienceMethods.php"
     ]
-  },
-  "repositories": [{
-    "name": "mollie-local",
-    "type": "path",
-    "url": "../mollie-api-php",
-    "options": {
-      "symlink": true
-    }
-  }]
+  }
 }
