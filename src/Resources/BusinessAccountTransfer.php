@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Mollie\Api\Resources;
 
+use Mollie\Api\Contracts\Arrayable;
+use Mollie\Api\Contracts\RetainsRawAttributes;
 use Mollie\Api\Http\Data\Money;
+use Mollie\Api\Traits\HasAnyResourceToArray;
 use Mollie\Api\Traits\HasMode;
 use Mollie\Api\Types\BusinessAccountTransferStatus;
 
@@ -15,8 +18,9 @@ use Mollie\Api\Types\BusinessAccountTransferStatus;
  *
  * @property \Mollie\Api\MollieApiClient $connector
  */
-class BusinessAccountTransfer extends BaseResource
+class BusinessAccountTransfer extends BaseResource implements Arrayable, RetainsRawAttributes
 {
+    use HasAnyResourceToArray;
     use HasMode;
 
     public string $id;

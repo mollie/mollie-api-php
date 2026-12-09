@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Mollie\Api\Resources;
 
+use Mollie\Api\Contracts\Arrayable;
+use Mollie\Api\Contracts\RetainsRawAttributes;
+use Mollie\Api\Traits\HasAnyResourceToArray;
+
 /**
  * A match or return requested for an unmatched credit transfer. In private beta at Mollie; the API may still change.
  *
@@ -11,8 +15,10 @@ namespace Mollie\Api\Resources;
  *
  * @property \Mollie\Api\MollieApiClient $connector
  */
-class UnmatchedCreditTransferAction extends BaseResource
+class UnmatchedCreditTransferAction extends BaseResource implements Arrayable, RetainsRawAttributes
 {
+    use HasAnyResourceToArray;
+
     public string $id;
 
     public ?string $unmatchedCreditTransferId = null;

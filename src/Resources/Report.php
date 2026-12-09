@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Mollie\Api\Resources;
 
+use Mollie\Api\Contracts\Arrayable;
+use Mollie\Api\Contracts\RetainsRawAttributes;
+use Mollie\Api\Traits\HasAnyResourceToArray;
 use Mollie\Api\Types\ReportStatus;
 
 /**
@@ -13,8 +16,10 @@ use Mollie\Api\Types\ReportStatus;
  *
  * @property \Mollie\Api\MollieApiClient $connector
  */
-class Report extends BaseResource
+class Report extends BaseResource implements Arrayable, RetainsRawAttributes
 {
+    use HasAnyResourceToArray;
+
     public string $id;
 
     public ?string $reportType = null;
