@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Mollie\Api\Resources;
 
+use Mollie\Api\Contracts\Arrayable;
+use Mollie\Api\Contracts\RetainsRawAttributes;
+use Mollie\Api\Traits\HasAnyResourceToArray;
 use Mollie\Api\Traits\HasMode;
 use Mollie\Api\Types\FileStatus;
 
@@ -14,8 +17,9 @@ use Mollie\Api\Types\FileStatus;
  *
  * @property \Mollie\Api\MollieApiClient $connector
  */
-class File extends BaseResource
+class File extends BaseResource implements Arrayable, RetainsRawAttributes
 {
+    use HasAnyResourceToArray;
     use HasMode;
 
     public string $id;
