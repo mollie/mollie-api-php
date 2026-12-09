@@ -165,7 +165,7 @@ class MollieApiClient implements Connector, DefinesTrustedOrigins
     /**
      * Version of our client.
      */
-    public const CLIENT_VERSION = '4.2.0';
+    public const CLIENT_VERSION = '4.3.0';
 
     /**
      * Endpoint of the remote API.
