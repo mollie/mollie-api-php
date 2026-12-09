@@ -5,7 +5,11 @@ Starting with v3, all notable changes to this project will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/mollie/mollie-api-php/compare/v3.17.0...HEAD)
+## [Unreleased](https://github.com/mollie/mollie-api-php/compare/v3.18.0...HEAD)
+
+## [v3.18.0](https://github.com/mollie/mollie-api-php/compare/v3.17.0...v3.18.0) - 2026-12-09
+
+Backports the new Mollie API families in [#963](https://github.com/mollie/mollie-api-php/pull/963).
 
 ### Added
 
