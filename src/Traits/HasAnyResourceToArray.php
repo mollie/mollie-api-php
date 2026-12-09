@@ -7,8 +7,6 @@ namespace Mollie\Api\Traits;
 /**
  * Keeps toArray() working on resources whose webhook entities used to hydrate
  * to AnyResource before they got a class of their own.
- *
- * @deprecated Removed in the next major. Read the resource's properties instead.
  */
 trait HasAnyResourceToArray
 {
@@ -29,8 +27,7 @@ trait HasAnyResourceToArray
 
     /**
      * The attributes this resource was hydrated from, in the shape AnyResource::toArray() returns.
-     *
-     * @deprecated Removed in the next major. Read the resource's properties instead.
+     * Later changes to the resource's properties are not reflected.
      */
     public function toArray(): array
     {
