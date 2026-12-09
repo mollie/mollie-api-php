@@ -1,0 +1,60 @@
+{
+  "count": 2,
+  "_embedded": {
+    "taxSchemes": [
+      {
+        "resource": "tax-scheme",
+        "id": "taxs_y27tcqhafthxeHYn5g9BJ",
+        "transactionFees": {
+          "description": "Exempt due to reverse charge.",
+          "vat": {
+            "rate": "21"
+          }
+        },
+        "_links": {
+          "self": {
+            "href": "https://api.mollie.com/v2/connect/tax-schemes/taxs_y27tcqhafthxeHYn5g9BJ",
+            "type": "application/hal+json"
+          },
+          "documentation": {
+            "href": "https://docs.mollie.com/reference/get-tax-scheme",
+            "type": "text/html"
+          }
+        }
+      },
+      {
+        "resource": "tax-scheme",
+        "id": "taxs_a81tcqhafthxeHYn5g9BK",
+        "transactionFees": {
+          "description": null,
+          "vat": {
+            "rate": "9",
+            "treatment": "standard"
+          }
+        },
+        "_links": {
+          "self": {
+            "href": "https://api.mollie.com/v2/connect/tax-schemes/taxs_a81tcqhafthxeHYn5g9BK",
+            "type": "application/hal+json"
+          },
+          "documentation": {
+            "href": "https://docs.mollie.com/reference/get-tax-scheme",
+            "type": "text/html"
+          }
+        }
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "https://api.mollie.com/v2/connect/tax-schemes?limit=50",
+      "type": "application/hal+json"
+    },
+    "previous": null,
+    "next": null,
+    "documentation": {
+      "href": "https://docs.mollie.com/reference/list-tax-schemes",
+      "type": "text/html"
+    }
+  }
+}

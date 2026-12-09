@@ -1,0 +1,92 @@
+{
+  "count": 2,
+  "_embedded": {
+    "unmatched-credit-transfers": [
+      {
+        "resource": "unmatched-credit-transfer",
+        "id": "uct_abcDEFghij123456789",
+        "profileId": "pfl_sampleProfileId",
+        "amount": {
+          "value": "10.00",
+          "currency": "EUR"
+        },
+        "source": {
+          "format": "iban",
+          "accountHolderName": "Jan Jansen",
+          "iban": "NL91ABNA0417164300",
+          "bic": "ABNANL2A"
+        },
+        "remittanceInformation": {
+          "unstructured": "",
+          "references": {
+            "creditorReference": "RF33678094651239",
+            "endToEndId": "NOTPROVIDED"
+          }
+        },
+        "status": "received",
+        "createdAt": "2024-03-20T09:13:37+00:00",
+        "expiresAt": "2024-03-22T09:13:37+00:00",
+        "_links": {
+          "documentation": {
+            "href": "https://docs.mollie.com/reference/get-unmatched-credit-transfer",
+            "type": "text/html"
+          },
+          "self": {
+            "href": "https://api.mollie.com/v2/unmatched-credit-transfers/uct_abcDEFghij123456789",
+            "type": "application/hal+json"
+          }
+        }
+      },
+      {
+        "resource": "unmatched-credit-transfer",
+        "id": "uct_987654321jiHGFEdcba",
+        "profileId": "pfl_sampleProfileId",
+        "amount": {
+          "value": "5.00",
+          "currency": "EUR"
+        },
+        "source": {
+          "format": "iban",
+          "accountHolderName": "Piet Pietersen",
+          "iban": "NL68INGB0101484658",
+          "bic": "INGBNL2A"
+        },
+        "remittanceInformation": {
+          "unstructured": "",
+          "references": {
+            "creditorReference": null,
+            "endToEndId": "NOTPROVIDED"
+          }
+        },
+        "status": "matched",
+        "createdAt": "2024-03-19T14:30:00+00:00",
+        "expiresAt": "2024-03-21T14:30:00+00:00",
+        "paymentIds": [
+          "tr_samplePaymentId1"
+        ],
+        "_links": {
+          "documentation": {
+            "href": "https://docs.mollie.com/reference/get-unmatched-credit-transfer",
+            "type": "text/html"
+          },
+          "self": {
+            "href": "https://api.mollie.com/v2/unmatched-credit-transfers/uct_987654321jiHGFEdcba",
+            "type": "application/hal+json"
+          }
+        }
+      }
+    ]
+  },
+  "_links": {
+    "documentation": {
+      "href": "https://docs.mollie.com/reference/list-unmatched-credit-transfers",
+      "type": "text/html"
+    },
+    "self": {
+      "href": "https://api.mollie.com/v2/unmatched-credit-transfers?limit=50",
+      "type": "application/hal+json"
+    },
+    "previous": null,
+    "next": null
+  }
+}

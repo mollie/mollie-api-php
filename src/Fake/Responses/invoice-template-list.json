@@ -1,0 +1,59 @@
+{
+  "count": 2,
+  "_embedded": {
+    "invoiceTemplates": [
+      {
+        "resource": "invoice-template",
+        "id": "invt_y27tcqhafthxeHYn5g9BJ",
+        "name": "Default Dutch Invoice",
+        "locale": "nl_NL",
+        "memo": "Thank you for your business.",
+        "deliveryMethods": [
+          "email"
+        ],
+        "_links": {
+          "self": {
+            "href": "https://api.mollie.com/v2/connect/invoice-templates/invt_y27tcqhafthxeHYn5g9BJ",
+            "type": "application/hal+json"
+          },
+          "documentation": {
+            "href": "https://docs.mollie.com/reference/get-invoice-template",
+            "type": "text/html"
+          }
+        }
+      },
+      {
+        "resource": "invoice-template",
+        "id": "invt_a81tcqhafthxeHYn5g9BK",
+        "name": "English Invoice",
+        "locale": "en_US",
+        "memo": null,
+        "deliveryMethods": [
+          "e-invoice"
+        ],
+        "_links": {
+          "self": {
+            "href": "https://api.mollie.com/v2/connect/invoice-templates/invt_a81tcqhafthxeHYn5g9BK",
+            "type": "application/hal+json"
+          },
+          "documentation": {
+            "href": "https://docs.mollie.com/reference/get-invoice-template",
+            "type": "text/html"
+          }
+        }
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "https://api.mollie.com/v2/connect/invoice-templates?limit=50",
+      "type": "application/hal+json"
+    },
+    "previous": null,
+    "next": null,
+    "documentation": {
+      "href": "https://docs.mollie.com/reference/list-invoice-templates",
+      "type": "text/html"
+    }
+  }
+}

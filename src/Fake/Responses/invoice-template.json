@@ -1,0 +1,20 @@
+{
+  "resource": "invoice-template",
+  "id": "{{ RESOURCE_ID }}",
+  "name": "Default Dutch Invoice",
+  "locale": "nl_NL",
+  "memo": "Thank you for your business.",
+  "deliveryMethods": [
+    "email"
+  ],
+  "_links": {
+    "self": {
+      "href": "https://api.mollie.com/v2/connect/invoice-templates/invt_y27tcqhafthxeHYn5g9BJ",
+      "type": "application/hal+json"
+    },
+    "documentation": {
+      "href": "https://docs.mollie.com/reference/get-invoice-template",
+      "type": "text/html"
+    }
+  }
+}

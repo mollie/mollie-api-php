@@ -10,6 +10,11 @@ use Mollie\Api\Contracts\MollieHttpAdapterPickerContract;
 use Mollie\Api\EndpointCollection\BalanceEndpointCollection;
 use Mollie\Api\EndpointCollection\BalanceReportEndpointCollection;
 use Mollie\Api\EndpointCollection\BalanceTransactionEndpointCollection;
+use Mollie\Api\EndpointCollection\BillingConfigurationEndpointCollection;
+use Mollie\Api\EndpointCollection\BusinessAccountDraftTransferEndpointCollection;
+use Mollie\Api\EndpointCollection\BusinessAccountEndpointCollection;
+use Mollie\Api\EndpointCollection\BusinessAccountTransactionEndpointCollection;
+use Mollie\Api\EndpointCollection\BusinessAccountTransferEndpointCollection;
 use Mollie\Api\EndpointCollection\CapabilityEndpointCollection;
 use Mollie\Api\EndpointCollection\ChargebackEndpointCollection;
 use Mollie\Api\EndpointCollection\ClientEndpointCollection;
@@ -17,15 +22,21 @@ use Mollie\Api\EndpointCollection\ClientLinkEndpointCollection;
 use Mollie\Api\EndpointCollection\ConnectBalanceTransferEndpointCollection;
 use Mollie\Api\EndpointCollection\CustomerEndpointCollection;
 use Mollie\Api\EndpointCollection\CustomerPaymentsEndpointCollection;
+use Mollie\Api\EndpointCollection\DisputeDefenseEndpointCollection;
+use Mollie\Api\EndpointCollection\DisputeEndpointCollection;
+use Mollie\Api\EndpointCollection\FileEndpointCollection;
 use Mollie\Api\EndpointCollection\InvoiceEndpointCollection;
+use Mollie\Api\EndpointCollection\InvoiceTemplateEndpointCollection;
 use Mollie\Api\EndpointCollection\MandateEndpointCollection;
 use Mollie\Api\EndpointCollection\MethodEndpointCollection;
 use Mollie\Api\EndpointCollection\MethodIssuerEndpointCollection;
 use Mollie\Api\EndpointCollection\OnboardingEndpointCollection;
 use Mollie\Api\EndpointCollection\OrganizationEndpointCollection;
 use Mollie\Api\EndpointCollection\OrganizationPartnerEndpointCollection;
+use Mollie\Api\EndpointCollection\PayeeVerificationEndpointCollection;
 use Mollie\Api\EndpointCollection\PaymentCaptureEndpointCollection;
 use Mollie\Api\EndpointCollection\PaymentChargebackEndpointCollection;
+use Mollie\Api\EndpointCollection\PaymentDisputeEndpointCollection;
 use Mollie\Api\EndpointCollection\PaymentEndpointCollection;
 use Mollie\Api\EndpointCollection\PaymentLinkEndpointCollection;
 use Mollie\Api\EndpointCollection\PaymentLinkPaymentEndpointCollection;
@@ -36,6 +47,7 @@ use Mollie\Api\EndpointCollection\PermissionEndpointCollection;
 use Mollie\Api\EndpointCollection\ProfileEndpointCollection;
 use Mollie\Api\EndpointCollection\ProfileMethodEndpointCollection;
 use Mollie\Api\EndpointCollection\RefundEndpointCollection;
+use Mollie\Api\EndpointCollection\ReportEndpointCollection;
 use Mollie\Api\EndpointCollection\SalesInvoiceEndpointCollection;
 use Mollie\Api\EndpointCollection\SessionEndpointCollection;
 use Mollie\Api\EndpointCollection\SettlementCaptureEndpointCollection;
@@ -45,8 +57,10 @@ use Mollie\Api\EndpointCollection\SettlementPaymentEndpointCollection;
 use Mollie\Api\EndpointCollection\SettlementRefundEndpointCollection;
 use Mollie\Api\EndpointCollection\SubscriptionEndpointCollection;
 use Mollie\Api\EndpointCollection\SubscriptionPaymentEndpointCollection;
+use Mollie\Api\EndpointCollection\TaxSchemeEndpointCollection;
 use Mollie\Api\EndpointCollection\TerminalEndpointCollection;
 use Mollie\Api\EndpointCollection\TerminalPairingCodeEndpointCollection;
+use Mollie\Api\EndpointCollection\UnmatchedCreditTransferEndpointCollection;
 use Mollie\Api\EndpointCollection\WalletEndpointCollection;
 use Mollie\Api\EndpointCollection\WebhookEndpointCollection;
 use Mollie\Api\EndpointCollection\WebhookEventEndpointCollection;
@@ -56,6 +70,7 @@ use Mollie\Api\Idempotency\DefaultIdempotencyKeyGenerator;
 use Mollie\Api\Traits\HandlesAuthentication;
 use Mollie\Api\Traits\HandlesDebugging;
 use Mollie\Api\Traits\HandlesIdempotency;
+use Mollie\Api\Traits\HandlesRequestSigning;
 use Mollie\Api\Traits\HandlesTestmode;
 use Mollie\Api\Traits\HandlesVersions;
 use Mollie\Api\Traits\HasEndpoints;
@@ -115,6 +130,20 @@ use Mollie\Api\Utils\Url;
  * @property WalletEndpointCollection $wallets
  * @property WebhookEndpointCollection $webhooks
  * @property WebhookEventEndpointCollection $webhookEvents
+ * @property DisputeEndpointCollection $disputes
+ * @property PaymentDisputeEndpointCollection $paymentDisputes
+ * @property DisputeDefenseEndpointCollection $disputeDefenses
+ * @property FileEndpointCollection $files
+ * @property InvoiceTemplateEndpointCollection $invoiceTemplates
+ * @property TaxSchemeEndpointCollection $taxSchemes
+ * @property BillingConfigurationEndpointCollection $billingConfigurations
+ * @property BusinessAccountEndpointCollection $businessAccounts
+ * @property BusinessAccountTransactionEndpointCollection $businessAccountTransactions
+ * @property BusinessAccountTransferEndpointCollection $businessAccountTransfers
+ * @property PayeeVerificationEndpointCollection $payeeVerifications
+ * @property BusinessAccountDraftTransferEndpointCollection $businessAccountDraftTransfers
+ * @property UnmatchedCreditTransferEndpointCollection $unmatchedCreditTransfers
+ * @property ReportEndpointCollection $reports
  * @property HttpAdapterContract $httpClient
  */
 class MollieApiClient implements Connector, DefinesTrustedOrigins
@@ -122,6 +151,7 @@ class MollieApiClient implements Connector, DefinesTrustedOrigins
     use HandlesAuthentication;
     use HandlesDebugging;
     use HandlesIdempotency;
+    use HandlesRequestSigning;
     use HandlesTestmode;
     use HandlesVersions;
     use HasEndpoints;

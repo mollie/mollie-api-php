@@ -47,7 +47,12 @@ class CurlFactory
 
     public function withHeaders(array $headers): self
     {
-        $headers['Content-Type'] = 'application/json';
+        $hasContentType = array_filter(array_keys($headers), fn ($name) => strcasecmp((string) $name, 'Content-Type') === 0) !== [];
+
+        if (! $hasContentType) {
+            $headers['Content-Type'] = 'application/json';
+        }
+
         $this->setOption(CURLOPT_HTTPHEADER, $this->parseHeaders($headers));
 
         return $this;

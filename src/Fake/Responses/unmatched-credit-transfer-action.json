@@ -1,0 +1,23 @@
+{
+  "resource": "unmatched-credit-transfer-action",
+  "id": "{{ RESOURCE_ID }}",
+  "unmatchedCreditTransferId": "uct_abcDEFghij123456789",
+  "action": "match",
+  "status": "pending",
+  "createdAt": "2024-03-20T09:13:37+00:00",
+  "details": {
+    "paymentIds": [
+      "tr_newPaYMentTOKENHere"
+    ]
+  },
+  "_links": {
+    "documentation": {
+      "href": "https://docs.mollie.com/reference/match-unmatched-credit-transfer",
+      "type": "text/html"
+    },
+    "self": {
+      "href": "https://api.mollie.com/v2/unmatched-credit-transfers/uct_abcDEFghij123456789/match",
+      "type": "application/hal+json"
+    }
+  }
+}

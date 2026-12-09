@@ -1,0 +1,41 @@
+<?php
+
+namespace Mollie\Api\Http\Requests;
+
+use Mollie\Api\Contracts\SupportsTestmodeInQuery;
+use Mollie\Api\Resources\BusinessAccount;
+use Mollie\Api\Types\Method;
+
+/**
+ * Retrieve a business account.
+ *
+ * @see https://docs.mollie.com/reference/get-business-account
+ */
+class GetBusinessAccountRequest extends ResourceHydratableRequest implements SupportsTestmodeInQuery
+{
+    /**
+     * Define the HTTP method.
+     */
+    protected static string $method = Method::GET;
+
+    /**
+     * The resource class the request should be casted to.
+     */
+    protected $hydratableResource = BusinessAccount::class;
+
+    private string $businessAccountId;
+
+    public function __construct(
+        string $businessAccountId
+    ) {
+        $this->businessAccountId = $businessAccountId;
+    }
+
+    /**
+     * The resource path.
+     */
+    public function resolveResourcePath(): string
+    {
+        return "business-accounts/accounts/{$this->businessAccountId}";
+    }
+}

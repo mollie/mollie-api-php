@@ -179,6 +179,74 @@ $payment = $mollie->send($request);
 
 For detailed parameter information, use your IDE's autocomplete features, or refer to the [Official API documentation](https://docs.mollie.com/reference/overview).
 
+## Disputes
+
+- **ListDisputesRequest** - List disputes
+- **GetDisputeRequest** - Retrieve a dispute
+- **ListPaymentDisputesRequest** - List the disputes of a payment
+- **CreateDisputeResolutionRequest** - Resolve a dispute, such as by accepting the loss
+- **ListDisputeDefensesRequest** - List the defenses of a dispute
+- **CreateDisputeDefenseRequest** - Submit a defense for a dispute
+- **GetDisputeDefenseRequest** - Retrieve a dispute defense
+
+## Files
+
+- **ListFilesRequest** - List uploaded files
+- **GetFileRequest** - Retrieve an uploaded file
+- **UploadFileRequest** - Upload a file, such as dispute evidence, as multipart/form-data
+
+## Connect Billing
+
+- **CreateInvoiceTemplateRequest** - Create an invoice template
+- **ListInvoiceTemplatesRequest** - List invoice templates
+- **GetInvoiceTemplateRequest** - Retrieve an invoice template
+- **UpdateInvoiceTemplateRequest** - Update an invoice template
+- **DeleteInvoiceTemplateRequest** - Delete an invoice template
+- **CreateTaxSchemeRequest** - Create a tax scheme
+- **ListTaxSchemesRequest** - List tax schemes
+- **GetTaxSchemeRequest** - Retrieve a tax scheme
+- **UpdateTaxSchemeRequest** - Update a tax scheme
+- **DeleteTaxSchemeRequest** - Delete a tax scheme
+- **GetBillingConfigurationRequest** - Retrieve a client's billing configuration
+- **UpdateBillingConfigurationRequest** - Update a client's billing configuration
+
+## Business Accounts
+
+- **CreateBusinessAccountRequest** - Create a business account
+- **ListBusinessAccountsRequest** - List business accounts
+- **GetBusinessAccountRequest** - Retrieve a business account
+- **ListBusinessAccountTransactionsRequest** - List the transactions of a business account
+- **GetBusinessAccountTransactionRequest** - Retrieve a transaction of a business account
+
+## Business Account Transfers
+
+- **CreateBusinessAccountTransferRequest** - Create a transfer from a business account
+- **GetBusinessAccountTransferRequest** - Retrieve a business account transfer
+- **VerifyPayeeRequest** - Verify a payee before transferring money to them
+
+## Business Account Draft Transfers
+
+- **CreateBusinessAccountDraftTransferRequest** - Create a draft transfer
+- **ListBusinessAccountDraftTransfersRequest** - List draft transfers
+- **GetBusinessAccountDraftTransferRequest** - Retrieve a draft transfer
+- **CancelBusinessAccountDraftTransferRequest** - Cancel a draft transfer
+
+## Unmatched Credit Transfers
+
+- **ListUnmatchedCreditTransfersRequest** - List unmatched credit transfers
+- **GetUnmatchedCreditTransferRequest** - Retrieve an unmatched credit transfer
+- **MatchUnmatchedCreditTransferRequest** - Match an unmatched credit transfer to payments
+- **ReturnUnmatchedCreditTransferRequest** - Return an unmatched credit transfer to its sender
+
+## Reports
+
+- **CreateReportRequest** - Request a report. Mollie answers 202 Accepted without a body
+- **GetReportRequest** - Retrieve a report
+
+## Onboarding
+
+- **SubmitOnboardingDataRequest** - Submit onboarding data for the organization
+
 ## See Also
 
 - [Requests Documentation](requests.md) - General information about using requests
