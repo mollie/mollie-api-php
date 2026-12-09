@@ -1,21 +1,42 @@
 {
   "resource": "business-account-transfer",
   "id": "{{ RESOURCE_ID }}",
+  "mode": "live",
+  "businessAccountTransactionId": "batr_87GByBuj4UCcUTEbs6aGJ",
+  "transferScheme": {
+    "type": "sepa-credit-inst"
+  },
+  "creditDebitIndicator": "debit",
   "amount": {
     "currency": "EUR",
     "value": "100.00"
   },
-  "status": "processed",
-  "description": "Business account transfer",
-  "createdAt": "2023-12-25T10:30:54+00:00",
-  "_links": {
-    "self": {
-      "href": "...",
-      "type": "application/hal+json"
-    },
-    "documentation": {
-      "href": "...",
-      "type": "text/html"
+  "debtor": {
+    "fullName": "Mollie B.V.",
+    "account": {
+      "iban": "NL55MLLE0123456789"
     }
-  }
+  },
+  "creditor": {
+    "fullName": "Jan Jansen",
+    "account": {
+      "iban": "NL02ABNA0123456789"
+    }
+  },
+  "description": "Invoice 12345",
+  "metadata": {
+    "customer_reference": "cust_001"
+  },
+  "status": "initiated",
+  "statusHistory": [
+    {
+      "status": "requested",
+      "createdAt": "2025-01-01T12:00:00+00:00"
+    },
+    {
+      "status": "initiated",
+      "createdAt": "2025-01-01T12:00:01+00:00"
+    }
+  ],
+  "createdAt": "2025-01-01T12:00:00+00:00"
 }

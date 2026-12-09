@@ -66,6 +66,7 @@
     "symfony/var-dumper": "^5.4|^6.4|^7.2|^8.0"
   },
   "suggest": {
+    "ext-sodium": "Required for request signing (MollieApiClient::setRequestSigningKey()).",
     "mollie/oauth2-mollie-php": "Use OAuth to authenticate with the Mollie API. This is needed for some endpoints. Visit https://docs.mollie.com/ for more information.",
     "symfony/var-dumper": "Required for the default debugRequest() and debugResponse() callbacks."
   },

@@ -28,6 +28,30 @@ class CurlFactoryTest extends TestCase
         $this->assertFileExists($options[CURLOPT_CAINFO]);
     }
 
+    #[Test]
+    public function keeps_a_supplied_content_type(): void
+    {
+        $factory = CurlFactory::new('https://api.mollie.com/v2/files', $this->pendingRequest())
+            ->withHeaders(['content-type' => 'multipart/form-data; boundary=abc', 'Accept' => 'application/json']);
+
+        $this->assertSame(
+            ['content-type: multipart/form-data; boundary=abc', 'Accept: application/json'],
+            $this->optionsFor($factory)[CURLOPT_HTTPHEADER]
+        );
+    }
+
+    #[Test]
+    public function defaults_the_content_type_to_json(): void
+    {
+        $factory = CurlFactory::new('https://api.mollie.com/v2/payments', $this->pendingRequest())
+            ->withHeaders(['Accept' => 'application/json']);
+
+        $this->assertSame(
+            ['Accept: application/json', 'Content-Type: application/json'],
+            $this->optionsFor($factory)[CURLOPT_HTTPHEADER]
+        );
+    }
+
     /**
      * @return array<int, mixed>
      */

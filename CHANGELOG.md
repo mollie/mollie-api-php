@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/mollie/mollie-api-php/compare/v4.2.0...HEAD)
 
+### Added
+
+- Opt-in Ed25519 request signing: `MollieApiClient::setRequestSigningKey()` adds the `X-Client-Signature` and `X-Client-Signed-At` headers to every request. Requires `ext-sodium`. See `docs/request-signing.md`.
+- Disputes API (private beta): `$client->disputes`, `$client->paymentDisputes` and `$client->disputeDefenses` list and retrieve disputes, submit defenses and accept the loss, with matching request classes, `Dispute` and `DisputeDefense` resources and `DisputeStatus` / `DisputeDefenseStatus`. Embedded entities of `dispute.*` webhook events hydrate to `Dispute`.
+- Files API (private beta): `$client->files` uploads dispute evidence as `multipart/form-data` and lists and retrieves files, with `UploadFileRequest`, `ListFilesRequest`, `GetFileRequest`, the `File` resource, `FileStatus` and the `FileUpload` value object. Embedded entities of `file.*` webhook events hydrate to `File`.
+- Connect billing (beta): `$client->invoiceTemplates`, `$client->taxSchemes` and `$client->billingConfigurations` manage invoice templates, tax schemes and a client's billing configuration, with matching request classes and the `InvoiceTemplate`, `TaxScheme` and `BillingConfiguration` resources. `billingConfigurations->update()` sends only the keys you pass, and an explicit `null` detaches a tax scheme or invoice template; requests implementing the new `Mollie\Api\Contracts\PreservesNullPayloadValues` keep top-level `null` payload values.
+- Accounts API: `$client->businessAccounts` creates, lists and retrieves business accounts and `$client->businessAccountTransactions` lists and retrieves their transactions, with matching request classes, the `BusinessAccount` and `BusinessAccountTransaction` resources and `BusinessAccountStatus`. Embedded entities of `business-account.created` webhook events hydrate to `BusinessAccount`.
+- Transfers API and Verify Payee API (beta): `$client->businessAccountTransfers` creates and retrieves business account transfers and `$client->payeeVerifications` checks an IBAN against the beneficiary name, with matching request classes, the `BusinessAccountTransfer` and `BusinessAccountPayeeVerification` resources and `BusinessAccountTransferStatus`. Embedded entities of `business-account-transfer.*` webhook events hydrate to `BusinessAccountTransfer`.
+- Draft Transfers API: `$client->businessAccountDraftTransfers` creates, lists, retrieves and cancels draft transfers, with matching request classes, the `BusinessAccountDraftTransfer` resource and `BusinessAccountDraftTransferStatus`. Embedded entities of `business-account-draft-transfer.*` webhook events hydrate to `BusinessAccountDraftTransfer`.
+- Unmatched Credit Transfers API (private beta): `$client->unmatchedCreditTransfers` lists and retrieves unmatched credit transfers and matches them to payments or returns them, with matching request classes, the `UnmatchedCreditTransfer` and `UnmatchedCreditTransferAction` resources and `UnmatchedCreditTransferStatus`. Embedded entities of `unmatched-credit-transfer.*` webhook events hydrate to these resources.
+- Reports API (private beta): `$client->reports` requests a report and retrieves it, with `CreateReportRequest`, `GetReportRequest`, the `Report` resource and `ReportStatus`. Creating a report returns no body (202 Accepted). Embedded entities of `report.*` webhook events hydrate to `Report`.
+- `OnboardingEndpointCollection::submit()` and `SubmitOnboardingDataRequest` for `POST /onboarding/me`, which submits organization and profile data for onboarding.
+
+### Changed
+
+- **`asResource()` on some webhook events now returns a typed resource instead of `AnyResource`.** The embedded entities of `dispute.created`, `dispute.updated`, `dispute.resolved`, `file.accepted`, `file.rejected`, `file.failed`, `business-account.created`, `business-account-transfer.*`, `business-account-draft-transfer.*`, `unmatched-credit-transfer.*` (including the `match.*` and `return.*` action events) and `report.completed` / `report.failed` hydrate to `Dispute`, `File`, `BusinessAccount`, `BusinessAccountTransfer`, `BusinessAccountDraftTransfer`, `UnmatchedCreditTransfer`, `UnmatchedCreditTransferAction` and `Report`. These resources have no `toArray()` method, which `AnyResource` had, so `$event->asResource($client)->toArray()` now fails for these events. Read the typed properties instead, or call `$event->entityData()` for the raw embedded array.
+
 ### Fixed
 
 - `Customer::update()` and `Subscription::update()` no longer throw a `TypeError` when the retrieved resource has metadata.
