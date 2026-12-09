@@ -2,6 +2,9 @@
 
 namespace Mollie\Api\Resources;
 
+use Mollie\Api\Contracts\Arrayable;
+use Mollie\Api\Contracts\RetainsRawAttributes;
+use Mollie\Api\Traits\HasAnyResourceToArray;
 use Mollie\Api\Types\UnmatchedCreditTransferStatus;
 
 /**
@@ -11,8 +14,10 @@ use Mollie\Api\Types\UnmatchedCreditTransferStatus;
  *
  * @property \Mollie\Api\MollieApiClient $connector
  */
-class UnmatchedCreditTransfer extends BaseResource
+class UnmatchedCreditTransfer extends BaseResource implements Arrayable, RetainsRawAttributes
 {
+    use HasAnyResourceToArray;
+
     /**
      * @var string
      */

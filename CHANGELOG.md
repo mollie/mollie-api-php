@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **`asResource()` on some webhook events now returns a typed resource instead of `AnyResource`.** The embedded entities of `dispute.created`, `dispute.updated`, `dispute.resolved`, `file.accepted`, `file.rejected`, `file.failed`, `business-account.created`, `business-account-transfer.*`, `business-account-draft-transfer.*`, `unmatched-credit-transfer.*` (including the `match.*` and `return.*` action events) and `report.completed` / `report.failed` hydrate to `Dispute`, `File`, `BusinessAccount`, `BusinessAccountTransfer`, `BusinessAccountDraftTransfer`, `UnmatchedCreditTransfer`, `UnmatchedCreditTransferAction` and `Report`. These resources have no `toArray()` method, which `AnyResource` had, so `$event->asResource($client)->toArray()` now fails for these events. Read the typed properties instead, or call `$event->entityData()` for the raw embedded array.
+- **`asResource()` on some webhook events now returns a typed resource instead of `AnyResource`.** The embedded entities of `dispute.created`, `dispute.updated`, `dispute.resolved`, `file.accepted`, `file.rejected`, `file.failed`, `business-account.created`, `business-account-transfer.*`, `business-account-draft-transfer.*`, `unmatched-credit-transfer.*` (including the `match.*` and `return.*` action events) and `report.completed` / `report.failed` hydrate to `Dispute`, `File`, `BusinessAccount`, `BusinessAccountTransfer`, `BusinessAccountDraftTransfer`, `UnmatchedCreditTransfer`, `UnmatchedCreditTransferAction` and `Report`. `toArray()` still works on these resources and returns the same array as before. `instanceof AnyResource` checks no longer match for these events.
 
 ### Fixed
 
