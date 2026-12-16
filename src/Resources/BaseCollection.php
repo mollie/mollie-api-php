@@ -63,7 +63,7 @@ abstract class BaseCollection extends ArrayObject implements IsResponseAware
 
     public function first()
     {
-        return array_values($this->getArrayCopy())[0];
+        return array_values($this->getArrayCopy())[0] ?? null;
     }
 
     /**

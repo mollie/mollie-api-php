@@ -112,6 +112,26 @@ class BaseCollectionTest extends TestCase
     }
 
     #[Test]
+    public function first_and_first_where_return_null_without_a_warning_when_nothing_matches()
+    {
+        $empty = new TestCollection($this->connectorMock, []);
+        $empty->setResponse($this->response);
+
+        $collection = new TestCollection($this->connectorMock, [['id' => 'item1']]);
+        $collection->setResponse($this->response);
+
+        // Frameworks such as Laravel turn warnings into exceptions.
+        set_error_handler(fn (int $level, string $message) => throw new \ErrorException($message, 0, $level));
+
+        try {
+            $this->assertNull($empty->first());
+            $this->assertNull($collection->firstWhere('id', 'item2'));
+        } finally {
+            restore_error_handler();
+        }
+    }
+
+    #[Test]
     public function get_collection_resource_name_returns_name()
     {
         $this->assertEquals('test_collection', TestCollection::getCollectionResourceName());
