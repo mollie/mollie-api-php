@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/mollie/mollie-api-php/compare/v4.3.0...HEAD)
 
+### Fixed
+
+- `first()` and `firstWhere()` on resource collections return `null` without an "Undefined array key 0" warning when there is no matching item.
+
 ## [v4.3.0](https://github.com/mollie/mollie-api-php/compare/v4.2.0...v4.3.0) - 2026-12-09
 
 Covers the new Mollie API families in [#962](https://github.com/mollie/mollie-api-php/pull/962).
