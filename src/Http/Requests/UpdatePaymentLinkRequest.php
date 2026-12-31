@@ -31,8 +31,8 @@ class UpdatePaymentLinkRequest extends ResourceHydratableRequest implements HasP
 
     public function __construct(
         private string $id,
-        private string $description,
-        private bool $archived = false,
+        private ?string $description = null,
+        private ?bool $archived = null,
         private ?array $allowedMethods = null,
         private ?DataCollection $lines = null,
         private ?Address $billingAddress = null,

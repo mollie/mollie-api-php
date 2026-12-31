@@ -7,6 +7,7 @@ namespace Tests\EndpointCollection;
 use Mollie\Api\Fake\MockMollieClient;
 use Mollie\Api\Fake\MockResponse;
 use Mollie\Api\Http\Data\Money;
+use Mollie\Api\Http\PendingRequest;
 use Mollie\Api\Http\Requests\CreatePaymentLinkRequest;
 use Mollie\Api\Http\Requests\DeletePaymentLinkRequest;
 use Mollie\Api\Http\Requests\DynamicGetRequest;
@@ -64,6 +65,58 @@ class PaymentLinkEndpointCollectionTest extends TestCase
         ]);
 
         $this->assertPaymentLink($paymentLink);
+    }
+
+    #[Test]
+    public function update_sends_only_the_given_fields()
+    {
+        $client = new MockMollieClient([
+            UpdatePaymentLinkRequest::class => MockResponse::ok('payment-link'),
+        ]);
+
+        $client->paymentLinks->update('pl_4Y0eZitmBnQ6IDoMqZQKh', [
+            'description' => 'Updated description',
+        ]);
+
+        $client->assertSent(function (PendingRequest $pendingRequest) {
+            $this->assertSame(['description' => 'Updated description'], $pendingRequest->payload()->all());
+
+            return true;
+        });
+    }
+
+    #[Test]
+    public function update_can_unarchive()
+    {
+        $client = new MockMollieClient([
+            UpdatePaymentLinkRequest::class => MockResponse::ok('payment-link'),
+        ]);
+
+        $client->paymentLinks->update('pl_4Y0eZitmBnQ6IDoMqZQKh', [
+            'archived' => false,
+        ]);
+
+        $client->assertSent(function (PendingRequest $pendingRequest) {
+            $this->assertSame(['archived' => false], $pendingRequest->payload()->all());
+
+            return true;
+        });
+    }
+
+    #[Test]
+    public function archive()
+    {
+        $client = new MockMollieClient([
+            GetPaymentLinkRequest::class => MockResponse::ok('payment-link'),
+            UpdatePaymentLinkRequest::class => MockResponse::ok('payment-link'),
+        ]);
+
+        $client->paymentLinks->get('pl_4Y0eZitmBnQ6IDoMqZQKh')->archive();
+
+        $client->assertSent(function (PendingRequest $pendingRequest) {
+            return $pendingRequest->getRequest() instanceof UpdatePaymentLinkRequest
+                && $pendingRequest->payload()->all() === ['archived' => true];
+        });
     }
 
     #[Test]

@@ -21,7 +21,7 @@ class UpdatePaymentLinkRequestFactory extends RequestFactory
         return new UpdatePaymentLinkRequest(
             $this->paymentLinkId,
             $this->payload('description'),
-            $this->payload('archived', false),
+            $this->payload('archived'),
             $this->payload('allowedMethods'),
             $this->transformFromPayload('lines', fn ($items) => ! empty($items) ? OrderLineCollectionFactory::new($items)->create() : null),
             $this->transformFromPayload('billingAddress', fn ($item) => Address::fromArray($item)),
