@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/mollie/mollie-api-php/compare/v4.3.0...HEAD)
 
+### Fixed
+
+- `PaymentLink::archive()` no longer throws a `TypeError`, and updating a payment link without `archived` no longer sends `archived: false`.
+
 ## [v4.3.0](https://github.com/mollie/mollie-api-php/compare/v4.2.0...v4.3.0) - 2026-12-09
 
 Covers the new Mollie API families in [#962](https://github.com/mollie/mollie-api-php/pull/962).
